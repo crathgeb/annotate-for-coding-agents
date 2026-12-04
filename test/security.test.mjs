@@ -1,4 +1,4 @@
-// Who may talk to the server: only the plugin's scripts (with the local secret) and the vibe-annotate
+// Who may talk to the server: only the plugin's scripts (with the local secret) and the Annotate for Coding Agents
 // extension, which connects without a code because no web page or other extension can carry its id.
 import assert from 'node:assert/strict';
 import { get } from 'node:http';
@@ -13,7 +13,7 @@ describe('security', () => {
   it('answers /api/health to anyone, with CORS only for the extension', async () => {
     const web = await req(s.port, 'GET', '/api/health', { headers: { origin: 'https://evil.example' } });
     assert.equal(web.status, 200);
-    assert.equal(web.body.app, 'vibe-annotate');
+    assert.equal(web.body.app, 'annotate-for-coding-agents');
     assert.equal(web.body.protocol, 1);
     assert.equal(web.headers['access-control-allow-origin'], undefined);
     const other = await req(s.port, 'GET', '/api/health', { headers: { origin: OTHER_ORIGIN } });
@@ -26,7 +26,7 @@ describe('security', () => {
 
   it('refuses web pages, even with a valid-looking secret', async () => {
     for (const origin of ['https://evil.example', 'http://localhost:3000', 'null']) {
-      const r = await req(s.port, 'GET', '/api/project', { headers: { origin, 'x-vibe-annotate-secret': s.srv.secret } });
+      const r = await req(s.port, 'GET', '/api/project', { headers: { origin, 'x-annotate-secret': s.srv.secret } });
       assert.equal(r.status, 403, origin);
     }
     assert.equal((await req(s.port, 'OPTIONS', '/api/dispatch', { headers: { origin: 'https://evil.example' } })).status, 403);
@@ -35,7 +35,7 @@ describe('security', () => {
 
   it('refuses a request without the secret, or with the wrong one', async () => {
     assert.equal((await req(s.port, 'GET', '/api/project')).status, 401);
-    assert.equal((await req(s.port, 'GET', '/api/project', { headers: { 'x-vibe-annotate-secret': 'nope' } })).status, 401);
+    assert.equal((await req(s.port, 'GET', '/api/project', { headers: { 'x-annotate-secret': 'nope' } })).status, 401);
     assert.equal((await local(s, 'GET', '/api/project')).status, 200);
   });
 
@@ -44,7 +44,7 @@ describe('security', () => {
     assert.equal(r.status, 403);
   });
 
-  it('connects the vibe-annotate extension with no code to type, and no other extension', async () => {
+  it('connects the Annotate for Coding Agents extension with no code to type, and no other extension', async () => {
     const before = await req(s.port, 'GET', '/api/project', { headers: { origin: EXT_ORIGIN } });
     assert.equal(before.status, 401, 'not connected yet');
     assert.equal((await req(s.port, 'POST', '/api/connect', { headers: { origin: OTHER_ORIGIN }, body: {} })).status, 403);
@@ -103,14 +103,14 @@ describe('security', () => {
     assert.equal((await ext('POST', '/api/jobs/j_abcdef/done', { summary: 'x' })).status, 403);
   });
 
-  it('accepts another build named in VIBE_ANNOTATE_EXTENSION_IDS', async () => {
+  it('accepts another build named in ANNOTATE_EXTENSION_IDS', async () => {
     assert.equal((await req(s.port, 'POST', '/api/connect', { headers: { origin: OTHER_ORIGIN }, body: {} })).status, 403);
-    process.env.VIBE_ANNOTATE_EXTENSION_IDS = 'ponmlkjihgfedcbaponmlkjihgfedcba';
+    process.env.ANNOTATE_EXTENSION_IDS = 'ponmlkjihgfedcbaponmlkjihgfedcba';
     try {
       // Recognised, so it may ask; outside the window after setup, it waits for approval like any Connect.
       assert.equal((await req(s.port, 'POST', '/api/connect', { headers: { origin: OTHER_ORIGIN }, body: {} })).status, 202);
     } finally {
-      delete process.env.VIBE_ANNOTATE_EXTENSION_IDS;
+      delete process.env.ANNOTATE_EXTENSION_IDS;
     }
   });
 });

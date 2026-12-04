@@ -1,4 +1,4 @@
-// What keeps a hostile page or another program on this machine from using vibe-annotate against its user:
+// What keeps a hostile page or another program on this machine from using Annotate for Coding Agents against its user:
 // approving each Connect outside the window after setup, chat's git history without a shell, page text
 // fenced as untrusted data in chat and in job packs, listener lines without the page's title, reports
 // passed on stdin, a cap on screenshots, and the few calls a content script may ask the extension to make.
@@ -155,7 +155,7 @@ describe("chat's git history", () => {
       const ok = await run('git-read.mjs', ['log', '--oneline'], s.env, s.repo);
       assert.equal(ok.code, 0, ok.stderr);
       assert.match(ok.stdout, /init/);
-      const bad = await run('git-read.mjs', ['log', '--output=/tmp/vibe-annotate-should-not-exist'], s.env, s.repo);
+      const bad = await run('git-read.mjs', ['log', '--output=/tmp/annotate-should-not-exist'], s.env, s.repo);
       assert.equal(bad.code, 2);
       assert.match(bad.stderr, /--output isn't allowed/);
     } finally {
@@ -165,7 +165,7 @@ describe("chat's git history", () => {
 
   it("can't read a file outside the repo", async () => {
     const s = await served();
-    const outside = join(mkdtempSync(join(tmpdir(), 'vibe-annotate-outside-')), 'secret.txt');
+    const outside = join(mkdtempSync(join(tmpdir(), 'annotate-outside-')), 'secret.txt');
     writeFileSync(outside, 'TOP-SECRET-OUTSIDE-THE-REPO\n');
     try {
       for (const args of [
@@ -259,7 +259,7 @@ describe('page text is untrusted data', () => {
 
 describe('screenshots', () => {
   it('refuses new ones once the folder is full', async () => {
-    process.env.VIBE_ANNOTATE_MAX_SHOTS_BYTES = '200';
+    process.env.ANNOTATE_MAX_SHOTS_BYTES = '200';
     const s = await served();
     try {
       const ext = await connectExtension(s);
@@ -269,7 +269,7 @@ describe('screenshots', () => {
       assert.equal(full.status, 507);
       assert.match(full.body.error, /folder is full/);
     } finally {
-      delete process.env.VIBE_ANNOTATE_MAX_SHOTS_BYTES;
+      delete process.env.ANNOTATE_MAX_SHOTS_BYTES;
       await s.srv.close();
     }
   });

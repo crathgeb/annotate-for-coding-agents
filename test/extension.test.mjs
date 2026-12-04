@@ -69,7 +69,7 @@ describe('extension', { skip: SKIP }, () => {
   before(async () => {
     sb = sandbox();
     chmodSync(join(ROOT, 'test', 'fake-claude.mjs'), 0o755);
-    process.env.VIBE_ANNOTATE_CLAUDE = join(ROOT, 'test', 'fake-claude.mjs');
+    process.env.ANNOTATE_CLAUDE = join(ROOT, 'test', 'fake-claude.mjs');
     site = createServer((rq, rs) => {
       rs.writeHead(200, { 'content-type': 'text/html' });
       rs.end(SITE_HTML(rq.url.includes('shift=1')));
@@ -80,7 +80,7 @@ describe('extension', { skip: SKIP }, () => {
     ({ dir } = initProject({ repo: sb.repo, name: 'My site', origins: [origin] }));
     srv = await startServer({ dir }); // the extension looks on 4590–4609
     const ext = join(ROOT, 'extension');
-    ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'vibe-annotate-chrome-')), {
+    ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'annotate-chrome-')), {
       executablePath: chrome,
       headless: true,
       args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`],
@@ -94,7 +94,7 @@ describe('extension', { skip: SKIP }, () => {
     await ctx?.close();
     await srv?.close();
     site?.close();
-    delete process.env.VIBE_ANNOTATE_CLAUDE;
+    delete process.env.ANNOTATE_CLAUDE;
   });
 
   const s = () => ({ port: srv.port, srv });
@@ -125,7 +125,7 @@ describe('extension', { skip: SKIP }, () => {
   it('puts the toolbar on a localhost site and draws a box with a note, before pairing', async () => {
     page = await ctx.newPage();
     await page.goto(`${origin}/`);
-    await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await page.waitForSelector('annotate-root', { state: 'attached' });
     await new Promise((r) => setTimeout(r, 300));
     assert.equal((await fromTab({ kind: 'get-page' })).visible, false, 'nothing shows on the page until asked for');
     await page.keyboard.press('b');
@@ -175,11 +175,11 @@ describe('extension', { skip: SKIP }, () => {
     await panel.goto(`chrome-extension://${extId}/panel/panel.html?tab=${id}`);
     await panel.waitForSelector('#servers-none:not([hidden])');
     assert.equal(await panel.textContent('#servers-h'), 'Set up Claude Code');
-    assert.equal(await panel.textContent('#sw-name'), 'vibe-annotate');
+    assert.equal(await panel.textContent('#sw-name'), 'Annotate for Coding Agents');
     const steps = await panel.textContent('#servers-none');
-    const install = steps.indexOf('/plugin marketplace add crathgeb/vibe-annotate');
-    assert.ok(install >= 0 && steps.includes('/plugin install vibe-annotate@vibe-annotate'), 'the plugin, first');
-    assert.ok(steps.indexOf('set up vibe-annotate') > install, 'then "set up vibe-annotate" in the repo');
+    const install = steps.indexOf('/plugin marketplace add crathgeb/annotate-for-coding-agents');
+    assert.ok(install >= 0 && steps.includes('/plugin install annotate-for-coding-agents@annotate-for-coding-agents'), 'the plugin, first');
+    assert.ok(steps.indexOf('set up Annotate for Coding Agents') > install, 'then "set up Annotate for Coding Agents" in the repo');
     assert.match(steps, /Plain words, not a slash command/);
     assert.equal(await panel.locator('#servers-none [data-copy]').count(), 2, 'one Copy for the commands, one for the words');
     assert.match(await panel.textContent('#servers-wait'), /Watching for Claude… this panel moves on by itself/);
@@ -240,7 +240,7 @@ describe('extension', { skip: SKIP }, () => {
   it('keeps the mark on its element when the page reflows', async () => {
     const before = (await fromTab({ kind: 'get-page' })).marks[0];
     await page.goto(`${origin}/?shift=1`);
-    await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await page.waitForSelector('annotate-root', { state: 'attached' });
     let after = null;
     for (let i = 0; i < 30; i++) {
       after = (await fromTab({ kind: 'get-page' }).catch(() => null))?.marks?.[0];
@@ -322,7 +322,7 @@ describe('extension', { skip: SKIP }, () => {
   it('keeps a note’s words after its thread is opened from the panel and the page is closed up', async () => {
     // A fresh page load, as after reopening a tab: the note box has never held anything.
     await page.reload();
-    await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await page.waitForSelector('annotate-root', { state: 'attached' });
     await new Promise((r) => setTimeout(r, 300));
     await this_panel.bringToFront();
     if (await this_panel.isVisible('#back')) await this_panel.click('#back');
@@ -403,7 +403,7 @@ describe('extension', { skip: SKIP }, () => {
     await this_panel.click('#msgs .done-card [data-do="refresh"]');
     await loaded;
     assert.equal(await page.evaluate(() => window.__before), undefined, 'a fresh page');
-    await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await page.waitForSelector('annotate-root', { state: 'attached' });
 
     // Commit and open a PR: the pr follow-up, and the card says what's going on instead of its buttons.
     await this_panel.click('#msgs .done-card [data-do="pr"]');
@@ -497,7 +497,7 @@ describe('extension', { skip: SKIP }, () => {
     // The tab remembers: shown stays shown through a reload, hidden stays hidden.
     const reloaded = async () => {
       await page.reload();
-      await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
+      await page.waitForSelector('annotate-root', { state: 'attached' });
       await new Promise((r) => setTimeout(r, 300));
       return (await fromTab({ kind: 'get-page' })).visible;
     };
@@ -510,7 +510,7 @@ describe('extension', { skip: SKIP }, () => {
     await this_panel.waitForSelector('#v-settings:not([hidden])');
     await this_panel.waitForFunction(() => /My site[\s\S]*Disconnect/.test(document.querySelector('#set-servers').textContent));
     assert.equal(await this_panel.isChecked('#set-tools-on-load'), false, 'off by default');
-    assert.match(await this_panel.textContent('#set-about'), /vibe-annotate \d+\.\d+\.\d+ · protocol 1/);
+    assert.match(await this_panel.textContent('#set-about'), /Annotate for Coding Agents \d+\.\d+\.\d+ · protocol 1/);
     await this_panel.check('#set-tools-on-load');
     assert.equal(await reloaded(), true, 'shown when the page opens');
     await this_panel.uncheck('#set-tools-on-load');
@@ -629,7 +629,7 @@ describe('extension', { skip: SKIP }, () => {
     try {
       const p = await ctx.newPage();
       await p.goto(`${docs}/`);
-      await p.waitForSelector('vibe-annotate-root', { state: 'attached' });
+      await p.waitForSelector('annotate-root', { state: 'attached' });
       const id = await sw.evaluate(async (u) => (await chrome.tabs.query({})).find((t) => t.url?.startsWith(u))?.id, docs);
       const panel = await ctx.newPage();
       await panel.goto(`chrome-extension://${extId}/panel/panel.html?tab=${id}`);
@@ -660,16 +660,16 @@ describe('extension', { skip: SKIP }, () => {
     });
     await sw.evaluate((t) => chrome.scripting.executeScript({ target: { tabId: t }, files: ['lib/done.js', 'overlay/geometry.js', 'overlay/overlay.js'] }), id);
     await new Promise((r) => setTimeout(r, 300));
-    assert.equal(await page.evaluate(() => document.querySelectorAll('vibe-annotate-root').length), 1, 'one set of tools, not two');
+    assert.equal(await page.evaluate(() => document.querySelectorAll('annotate-root').length), 1, 'one set of tools, not two');
     assert.ok((await fromTab({ kind: 'get-page' })).page.notes.length > 0, 'the new copy answers and has the notes');
 
     // A page with no tools at all: the pencil puts them on.
     await inIsolatedWorld(() => globalThis.__vibeAnnotate.destroy());
-    assert.equal(await page.evaluate(() => document.querySelectorAll('vibe-annotate-root').length), 0);
+    assert.equal(await page.evaluate(() => document.querySelectorAll('annotate-root').length), 0);
     await this_panel.bringToFront();
     await this_panel.click('#tools-btn');
     await this_panel.waitForFunction(() => document.querySelector('#tools-btn').getAttribute('aria-pressed') === 'true');
-    assert.equal(await page.evaluate(() => document.querySelectorAll('vibe-annotate-root').length), 1);
+    assert.equal(await page.evaluate(() => document.querySelectorAll('annotate-root').length), 1);
     assert.equal((await fromTab({ kind: 'get-page' })).visible, true);
   });
 
@@ -697,7 +697,7 @@ describe('extension', { skip: SKIP }, () => {
     await sw.evaluate(() => chrome.storage.local.remove('tips'));
     fresh = await ctx.newPage();
     await fresh.goto(FRESH());
-    await fresh.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await fresh.waitForSelector('annotate-root', { state: 'attached' });
     await new Promise((r) => setTimeout(r, 300));
     assert.equal((await fromFresh({ kind: 'get-page' })).tip, null, 'no tip while the tools are hidden');
     await showTools(FRESH());
@@ -709,7 +709,7 @@ describe('extension', { skip: SKIP }, () => {
     assert.deepEqual((await sw.evaluate(() => chrome.storage.local.get('tips'))).tips, { pin: true });
     // Once ever: not on the next page load either.
     await fresh.reload();
-    await fresh.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await fresh.waitForSelector('annotate-root', { state: 'attached' });
     await new Promise((r) => setTimeout(r, 500));
     const after = await fromFresh({ kind: 'get-page' });
     assert.equal(after.page.notes.length, 0);
@@ -787,14 +787,14 @@ describe('extension', { skip: SKIP }, () => {
     await p.mouse.click(m.x - sx, m.y - sy - (n.shape === 'pin' ? 11 : 0));
   };
   let boxPage;
-  /** With $VIBE_ANNOTATE_SHOTS set, a picture of the open box (and the panel beside it) for a person to look at. */
+  /** With $ANNOTATE_SHOTS set, a picture of the open box (and the panel beside it) for a person to look at. */
   const shot = async (p, name) => {
-    if (!process.env.VIBE_ANNOTATE_SHOTS) return;
+    if (!process.env.ANNOTATE_SHOTS) return;
     const r = (await boxState())?.rect;
     if (!r) return;
     await new Promise((ok) => setTimeout(ok, 250));
     await p.screenshot({
-      path: join(process.env.VIBE_ANNOTATE_SHOTS, `${name}.png`),
+      path: join(process.env.ANNOTATE_SHOTS, `${name}.png`),
       clip: { x: Math.max(0, r.x - 24), y: Math.max(0, r.y - 24), width: r.width + 48, height: r.height + 48 },
     });
   };
@@ -802,7 +802,7 @@ describe('extension', { skip: SKIP }, () => {
   it('goes back to the pointer after placing a note', async () => {
     boxPage = await ctx.newPage();
     await boxPage.goto(BOX());
-    await boxPage.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await boxPage.waitForSelector('annotate-root', { state: 'attached' });
     await new Promise((r) => setTimeout(r, 300));
     await showTools(BOX());
     await boxPage.keyboard.press('p');
@@ -985,7 +985,7 @@ describe('extension', { skip: SKIP }, () => {
     await press(boxPage, 'do:refresh');
     await loaded;
     assert.equal(await boxPage.evaluate(() => window.__before), undefined, 'a fresh page');
-    await boxPage.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await boxPage.waitForSelector('annotate-root', { state: 'attached' });
     await until(async () => (await fromBox({ kind: 'get-page' }).catch(() => null))?.page?.notes?.length, 'the notes back after the reload');
   });
 

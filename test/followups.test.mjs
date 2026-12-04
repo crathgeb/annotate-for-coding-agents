@@ -87,7 +87,7 @@ describe('follow-ups', () => {
     assert.match(p, /git push -u origin/);
     assert.match(p, /Never force-push/);
     assert.match(p, /gh pr create --base <BASE>/);
-    assert.match(p, /Filed from vibe-annotate/);
+    assert.match(p, /Filed from Annotate for Coding Agents/);
     assert.match(p, /Stay on the new branch/);
     assert.match(p, /BASE: <the branch a pull request targets>/);
     assert.match(p, /Made the button blue/, 'the commit message comes from the parent’s summary');

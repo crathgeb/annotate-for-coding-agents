@@ -1,16 +1,16 @@
 {
-  "name": "vibe-annotate",
-  "description": "vibe-annotate: mark up your live site and hand it to Claude",
+  "name": "annotate-for-coding-agents",
+  "description": "annotate: mark up your live site and hand it to Claude",
   "owner": {
     "name": "crathgeb",
     "url": "https://github.com/crathgeb"
   },
   "plugins": [
     {
-      "name": "vibe-annotate",
+      "name": "annotate-for-coding-agents",
       "source": "./",
-      "description": "Companion to the vibe-annotate Chrome extension: a local server, a listener and the skills that work your notes.",
-      "homepage": "https://github.com/crathgeb/vibe-annotate",
+      "description": "Companion to the Annotate for Coding Agents Chrome extension: a local server, a listener and the skills that work your notes.",
+      "homepage": "https://github.com/crathgeb/annotate-for-coding-agents",
       "license": "MIT",
       "keywords": ["annotation", "chrome-extension", "feedback"],
       "category": "development"

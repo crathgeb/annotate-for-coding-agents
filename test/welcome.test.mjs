@@ -1,5 +1,5 @@
 // The welcome tab in a real Chromium: it opens by itself on install, its steps tick as a localhost site
-// opens and a vibe-annotate server starts, and its Go button takes you to the site's tab. Skipped when
+// opens and a Annotate for Coding Agents server starts, and its Go button takes you to the site's tab. Skipped when
 // playwright-core or a Chromium isn't available (it's an optional dependency).
 import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
@@ -62,12 +62,12 @@ describe('welcome tab', { skip: SKIP }, () => {
     sitePort = site.address().port;
     origin = `http://localhost:${sitePort}`;
     const ext = join(ROOT, 'extension');
-    ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'vibe-annotate-chrome-')), {
+    ctx = await chromium.launchPersistentContext(mkdtempSync(join(tmpdir(), 'annotate-chrome-')), {
       executablePath: chrome,
       headless: true,
       args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`],
     });
-    // Only this test's server answers the welcome tab's look on 4590–4609: any other vibe-annotate server
+    // Only this test's server answers the welcome tab's look on 4590–4609: any other Annotate for Coding Agents server
     // running on this machine (yours, another test run) doesn't count, so "no server yet" means it.
     await ctx.route(/^http:\/\/127\.0\.0\.1:\d+\/api\/health/, (route) =>
       srv && new URL(route.request().url()).port === String(srv.port) ? route.continue() : route.abort(),
@@ -122,7 +122,10 @@ describe('welcome tab', { skip: SKIP }, () => {
     assert.ok(['now', 'done'].includes(await stepState(1)));
     if ((await stepState(1)) === 'done') assert.equal(await stepState(2), 'now');
     assert.equal(await welcome.textContent('#st-2'), 'Ticks with step 4');
-    assert.match(await welcome.textContent('#cmds'), /\/plugin marketplace add crathgeb\/vibe-annotate\s*\/plugin install vibe-annotate@vibe-annotate/);
+    assert.match(
+      await welcome.textContent('#cmds'),
+      /\/plugin marketplace add crathgeb\/annotate-for-coding-agents\s*\/plugin install annotate-for-coding-agents@annotate-for-coding-agents/,
+    );
     assert.notEqual(await stepState(4), 'done');
     assert.equal(await welcome.textContent('#st-4'), 'Looking for Claude…');
     assert.equal(await stepState(2), (await stepState(1)) === 'done' ? 'now' : 'later');

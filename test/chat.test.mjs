@@ -17,7 +17,7 @@ describe('chat and actions', () => {
 
   before(async () => {
     chmodSync(FAKE, 0o755);
-    process.env.VIBE_ANNOTATE_CLAUDE = FAKE;
+    process.env.ANNOTATE_CLAUDE = FAKE;
     s = await served();
     log = join(s.base, 'claude.log');
     process.env.FAKE_CLAUDE_LOG = log;
@@ -51,7 +51,7 @@ describe('chat and actions', () => {
     stopStream?.();
     await L.stop();
     await s.srv.close();
-    delete process.env.VIBE_ANNOTATE_CLAUDE;
+    delete process.env.ANNOTATE_CLAUDE;
     delete process.env.FAKE_CLAUDE_LOG;
   });
 
@@ -125,7 +125,7 @@ describe('chat and actions', () => {
     const [first, second] = runs();
     const session = first.args[first.args.indexOf('--session-id') + 1];
     assert.equal(second.args[second.args.indexOf('--resume') + 1], session);
-    assert.match(second.prompt, /^And on mobile\?\n\n\[vibe-annotate: /, 'just the question, and the reminder of what chat can hand on');
+    assert.match(second.prompt, /^And on mobile\?\n\n\[annotate: /, 'just the question, and the reminder of what chat can hand on');
     assert.ok(!/The page:/.test(second.prompt), 'no page context again');
     assert.equal((await getPage()).chat.messages.length, 4);
   });
@@ -140,7 +140,7 @@ describe('chat and actions', () => {
 
     const r = await ext('POST', '/api/chat', { url: `${SITE}/act`, text: 'get rid of this shortcut. i dont like it.', noteId: n.id });
     const done = await until((e) => e.type === 'chat-done' && e.turn === r.body.turn);
-    assert.match(runs().at(-1).prompt, /^get rid of this shortcut[\s\S]*\[vibe-annotate: Work out what the user wants/, 'a resumed turn carries the reminder');
+    assert.match(runs().at(-1).prompt, /^get rid of this shortcut[\s\S]*\[annotate: Work out what the user wants/, 'a resumed turn carries the reminder');
     assert.equal(done.message.text, 'You want the shortcut gone.', 'the form block is taken off the text');
     assert.deepEqual(done.message.form.options, [{ action: 'fix-now', text: 'Remove the G L shortcut and its badge' }]);
     assert.equal(done.message.form.status, 'open');
@@ -331,13 +331,13 @@ describe('chat and actions', () => {
   });
 
   it("explains when the server can't find Claude", async () => {
-    process.env.VIBE_ANNOTATE_CLAUDE = join(s.base, 'no-such-claude');
+    process.env.ANNOTATE_CLAUDE = join(s.base, 'no-such-claude');
     try {
       const r = await ext('POST', '/api/chat', { url: `${SITE}/nobin`, text: 'hi' });
       const done = await until((e) => e.type === 'chat-done' && e.turn === r.body.turn);
       assert.match(done.message.text, /isn't installed where the server can find it/);
     } finally {
-      process.env.VIBE_ANNOTATE_CLAUDE = FAKE;
+      process.env.ANNOTATE_CLAUDE = FAKE;
       rmSync(log, { force: true });
     }
   });

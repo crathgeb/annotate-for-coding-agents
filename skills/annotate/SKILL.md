@@ -1,18 +1,18 @@
 ---
-name: vibe-annotate
-description: Use when the user wants to set up, start or connect vibe-annotate (the Chrome extension for annotating their live site), says "set up vibe-annotate", "/vibe-annotate setup", "start vibe-annotate", "connect the extension", "listen for my notes", or wants to mark up or give feedback on their site in the browser, or when a vibe-annotate listener prints a job ("Fix now job …", "Answer job …") or says the extension connected. Starts the local server and listener for this repo, reports what this session can do, and works each note the user sends from the browser with a background subagent.
+name: annotate
+description: Use when the user wants to set up, start or connect Annotate for Coding Agents (the Chrome extension for annotating their live site), says "set up Annotate for Coding Agents", "/annotate setup", "start Annotate for Coding Agents", "connect the extension", "listen for my notes", or wants to mark up or give feedback on their site in the browser, or when a Annotate for Coding Agents listener prints a job ("Fix now job …", "Answer job …") or says the extension connected. Starts the local server and listener for this repo, reports what this session can do, and works each note the user sends from the browser with a background subagent.
 argument-hint: "[setup]"
 ---
 
-# vibe-annotate
+# Annotate for Coding Agents
 
-The user draws on their site in Chrome (pins, boxes, circles, arrows, sticky notes) with the vibe-annotate extension. Notes save to a small local server this session runs. The side panel holds a conversation for the page and one for each note; the server answers those itself (it runs `claude -p`, read-only and streamed). When the user wants something done, that chat proposes it in a form (Fix now, Fix in a worktree, File a GitHub issue, File in a tracker, …); when they approve, the server makes a **job**, the listener prints a line, and you hand it to a background subagent.
+The user draws on their site in Chrome (pins, boxes, circles, arrows, sticky notes) with the Annotate for Coding Agents extension. Notes save to a small local server this session runs. The side panel holds a conversation for the page and one for each note; the server answers those itself (it runs `claude -p`, read-only and streamed). When the user wants something done, that chat proposes it in a form (Fix now, Fix in a worktree, File a GitHub issue, File in a tracker, …); when they approve, the server makes a **job**, the listener prints a line, and you hand it to a background subagent.
 
 Scripts are in `${CLAUDE_PLUGIN_ROOT}/scripts/`. Run them from the site's repo. The contract is `${CLAUDE_PLUGIN_ROOT}/docs/protocol.md`.
 
 ## 1. Set up and start
 
-Do this when the user asks to set up or start vibe-annotate, or when they want to mark up their site and nothing is running yet. It's the same whether it's the first time or the fiftieth: setup is safe to repeat.
+Do this when the user asks to set up or start Annotate for Coding Agents, or when they want to mark up their site and nothing is running yet. It's the same whether it's the first time or the fiftieth: setup is safe to repeat.
 
 1. **Set up the project.** From the site's repo:
    ```bash
@@ -26,7 +26,7 @@ Do this when the user asks to set up or start vibe-annotate, or when they want t
 2. **Serve**, as a background task: `node "${CLAUDE_PLUGIN_ROOT}/scripts/annotate.mjs" serve`. If it's already running it says so.
 3. **Listen** with the **Monitor** tool:
    - **command:** `node "${CLAUDE_PLUGIN_ROOT}/scripts/listen.mjs"`
-   - **description:** `vibe-annotate: <project name>`
+   - **description:** `annotate: <project name>`
    - **timeout_ms:** `1800000`, the maximum
 
    **Re-arm** it whenever it expires while the user is still working. Jobs sent while nobody listened are offered as soon as you reconnect.
@@ -36,13 +36,13 @@ Do this when the user asks to set up or start vibe-annotate, or when they want t
    ```
    Run it again after the user connects or disconnects a tracker.
 5. **Tell the user**, in this shape and no longer (they usually came from the extension's welcome tab, which ticks its last step as soon as the server answers):
-   > vibe-annotate is set up for **my-site**, and I'm listening for your notes.
+   > Annotate for Coding Agents is set up for **my-site**, and I'm listening for your notes.
    > - Your site is localhost:4141: I found it in package.json's dev script, and it's running now.
    > - When you send a note, the panel can Answer, Fix now, Fix in a worktree, File a GitHub issue or Save for later.
    >
-   > **Open localhost:4141, click ✦ vibe-annotate in Chrome's toolbar, and press Connect beside my-site.**
+   > **Open localhost:4141, click the Annotate for Coding Agents icon in Chrome's toolbar, and press Connect beside my-site.**
 
-   The site line says where you found it; the second line lists what `capabilities` printed. End with exactly one next step, in bold. If the extension isn't installed yet (they didn't come from it), put the `extension` line setup printed before that step. No code to give them: the server only accepts the vibe-annotate extension.
+   The site line says where you found it; the second line lists what `capabilities` printed. End with exactly one next step, in bold. If the extension isn't installed yet (they didn't come from it), put the `extension` line setup printed before that step. No code to give them: the server only accepts the Annotate for Coding Agents extension.
    - When the listener prints `the extension just connected`, tell them it's ready, in two lines: the panel's Get started card and the tip on the page walk them through their first note (P drops a pin; Enter sends it to Claude); Alt+A hides the tools.
 
 `annotate.mjs status` says whether the server is running, the extension has connected and you're listening: use it when something seems off.
@@ -79,6 +79,6 @@ Follow-up jobs, pressed in the panel on a finished job, arrive the same way and 
 
 ## Notes
 
-- Chat in the panel doesn't come through you: the server runs it, and it only proposes work. Jobs reach you once the user approves a proposal. If the user says chat fails with "Claude Code isn't installed where the server can find it", restart the server with `VIBE_ANNOTATE_CLAUDE=<path to claude>` set.
+- Chat in the panel doesn't come through you: the server runs it, and it only proposes work. Jobs reach you once the user approves a proposal. If the user says chat fails with "Claude Code isn't installed where the server can find it", restart the server with `ANNOTATE_CLAUDE=<path to claude>` set.
 - Filing in a tracker uses your MCP tools, so the subagent needs them: background subagents have the session's MCP servers.
 - Undo is in the panel, on a Fix now job's note. `job.mjs <project> undo <id>` does the same here.

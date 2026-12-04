@@ -237,9 +237,9 @@ async function copy(button, text) {
 }
 
 $('copy-cmds').addEventListener('click', (e) =>
-  copy(e.currentTarget, '/plugin marketplace add crathgeb/vibe-annotate\n/plugin install vibe-annotate@vibe-annotate'),
+  copy(e.currentTarget, '/plugin marketplace add crathgeb/annotate-for-coding-agents\n/plugin install annotate-for-coding-agents@annotate-for-coding-agents'),
 );
-$('copy-say').addEventListener('click', (e) => copy(e.currentTarget, 'set up vibe-annotate'));
+$('copy-say').addEventListener('click', (e) => copy(e.currentTarget, 'set up Annotate for Coding Agents'));
 
 render();
 refresh();

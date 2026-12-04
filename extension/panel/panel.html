@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>vibe-annotate</title>
+<title>Annotate for Coding Agents</title>
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
@@ -23,7 +23,7 @@
   <p class="sw-site"><span class="k">This site</span><span id="sw-site"></span></p>
   <p class="sw-k">Claude servers</p>
   <ol class="sw-list" id="sw-list"></ol>
-  <p class="sw-none" id="sw-none" hidden>None running. In your site's repo, ask Claude Code to <b>set up vibe-annotate</b>.</p>
+  <p class="sw-none" id="sw-none" hidden>None running. In your site's repo, ask Claude Code to <b>set up Annotate for Coding Agents</b>.</p>
   <div class="sw-foot"><button class="link" id="sw-refresh">Look again</button></div>
 </div>
 
@@ -31,7 +31,7 @@
 <section class="view" id="v-nosite" hidden>
   <h2>Open your site</h2>
   <p>Switch to a tab with the site you're developing, such as <code>http://localhost:3000</code>.</p>
-  <p>For a staging or preview site, click the vibe-annotate button in Chrome's toolbar while you're on it.</p>
+  <p>For a staging or preview site, click the Annotate for Coding Agents button in Chrome's toolbar while you're on it.</p>
 </section>
 
 <section class="view" id="v-servers" hidden>
@@ -47,19 +47,19 @@
     <li><span class="icon i-check" aria-hidden="true"></span><span id="why-project">Your notes stay on this machine.</span></li>
   </ul>
   <!-- A site beyond this machine: Chrome asks first -->
-  <p class="perm" id="servers-perm" hidden><span class="icon i-info" aria-hidden="true"></span><span>Chrome will ask to let vibe-annotate read <b id="perm-host"></b>. Only this one site; you can remove it in Settings.</span></p>
+  <p class="perm" id="servers-perm" hidden><span class="icon i-info" aria-hidden="true"></span><span>Chrome will ask to let Annotate for Coding Agents read <b id="perm-host"></b>. Only this one site; you can remove it in Settings.</span></p>
   <!-- No Claude server yet: install the plugin, then set up in the repo (the welcome tab's order) -->
   <div class="setup" id="servers-none" hidden>
     <div class="step-card">
       <p class="step-k"><span class="n step-n">1</span>Install the plugin<span class="step-note">once per machine</span></p>
       <p class="step-p">Paste these into Claude Code:</p>
-      <div class="code multi"><span class="code-text">/plugin marketplace add crathgeb/vibe-annotate
-/plugin install vibe-annotate@vibe-annotate</span><button class="link copy" data-copy="/plugin marketplace add crathgeb/vibe-annotate&#10;/plugin install vibe-annotate@vibe-annotate">Copy</button></div>
+      <div class="code multi"><span class="code-text">/plugin marketplace add crathgeb/annotate-for-coding-agents
+/plugin install annotate-for-coding-agents@annotate-for-coding-agents</span><button class="link copy" data-copy="/plugin marketplace add crathgeb/annotate-for-coding-agents&#10;/plugin install annotate-for-coding-agents@annotate-for-coding-agents">Copy</button></div>
     </div>
     <div class="step-card">
       <p class="step-k"><span class="n step-n">2</span>Then in your site's repo, say</p>
-      <div class="code"><span class="code-text">set up vibe-annotate</span><button class="link copy" data-copy="set up vibe-annotate">Copy</button></div>
-      <p class="step-p">Plain words, not a slash command. Claude finds your dev server, starts vibe-annotate's local server and listens for your notes.</p>
+      <div class="code"><span class="code-text">set up Annotate for Coding Agents</span><button class="link copy" data-copy="set up Annotate for Coding Agents">Copy</button></div>
+      <p class="step-p">Plain words, not a slash command. Claude finds your dev server, starts Annotate for Coding Agents' local server and listens for your notes.</p>
     </div>
     <p class="wait" id="servers-wait"><span class="th-pulse" aria-hidden="true"></span>Watching for Claude… this panel moves on by itself.</p>
   </div>
@@ -136,10 +136,10 @@
       </ol>
     </div>
     <div class="notice warn" id="stale-notice" hidden>
-      <span>This project's vibe-annotate server is running older code, so newer things here may not work. Ask its Claude session to restart the server.</span>
+      <span>This project's Annotate for Coding Agents server is running older code, so newer things here may not work. Ask its Claude session to restart the server.</span>
     </div>
     <div class="notice" id="shot-notice" hidden>
-      <span title="Chrome allows a screenshot after you click the vibe-annotate button or press Alt+A on the page, until it reloads. Allowing them always asks Chrome for access to all sites.">Claude can't see screenshots of this page.</span>
+      <span title="Chrome allows a screenshot after you click the Annotate for Coding Agents button or press Alt+A on the page, until it reloads. Allowing them always asks Chrome for access to all sites.">Claude can't see screenshots of this page.</span>
       <button class="link" id="shot-allow">Allow</button>
       <button class="link quiet" id="shot-later" aria-label="Dismiss">✕</button>
     </div>

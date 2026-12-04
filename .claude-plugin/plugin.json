@@ -1,14 +1,14 @@
 {
-  "name": "vibe-annotate",
-  "displayName": "vibe-annotate",
+  "name": "annotate-for-coding-agents",
+  "displayName": "Annotate for Coding Agents",
   "version": "0.1.2",
-  "description": "The companion to the vibe-annotate Chrome extension. Draw on the site you're developing, chat about the page, and send notes to this session to fix now, fix in a worktree, or file in your tracker.",
+  "description": "The companion to the Annotate for Coding Agents Chrome extension. Draw on the site you're developing, chat about the page, and send notes to this session to fix now, fix in a worktree, or file in your tracker.",
   "author": {
     "name": "Chris Rathgeb",
     "url": "https://github.com/crathgeb"
   },
-  "homepage": "https://github.com/crathgeb/vibe-annotate",
-  "repository": "https://github.com/crathgeb/vibe-annotate",
+  "homepage": "https://github.com/crathgeb/annotate-for-coding-agents",
+  "repository": "https://github.com/crathgeb/annotate-for-coding-agents",
   "license": "MIT",
   "keywords": ["annotation", "chrome-extension", "feedback", "ux", "review"]
 }

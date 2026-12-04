@@ -1,10 +1,10 @@
 # Security
 
-vibe-annotate runs a local server that can start Claude Code with access to your repository, next to web pages that may be hostile. Reports about anything that lets a page, another extension or another program on the machine get past that boundary are very welcome.
+Annotate for Coding Agents runs a local server that can start Claude Code with access to your repository, next to web pages that may be hostile. Reports about anything that lets a page, another extension or another program on the machine get past that boundary are very welcome.
 
 ## Reporting a vulnerability
 
-Please report it privately through a [GitHub security advisory](https://github.com/crathgeb/vibe-annotate/security/advisories/new), not in a public issue or pull request. Include what you did, what happened, and the version (`extension/manifest.json` and `package.json`).
+Please report it privately through a [GitHub security advisory](https://github.com/crathgeb/annotate-for-coding-agents/security/advisories/new), not in a public issue or pull request. Include what you did, what happened, and the version (`extension/manifest.json` and `package.json`).
 
 You'll get an answer within a week. Once a fix is out, the advisory is published with credit to you, unless you'd rather not be named.
 

@@ -23,7 +23,7 @@
     }
   };
   const cleanups = []; // undoes everything this copy hooked into the page
-  const G = globalThis.VibeAnnotateGeometry;
+  const G = globalThis.AnnotateGeometry;
   const NS = 'http://www.w3.org/2000/svg';
   const SAVE_MS = 400;
 
@@ -80,19 +80,19 @@
   // property. @property is ignored inside a shadow root, and CSS.registerProperty() from this content
   // script's isolated world doesn't reach the page either, so a one-rule stylesheet in the page's own
   // document registers it (for the whole document, our shadow root included), under our own name.
-  if (!document.getElementById('vibe-annotate-angle')) {
+  if (!document.getElementById('annotate-angle')) {
     const reg = document.createElement('style');
-    reg.id = 'vibe-annotate-angle';
+    reg.id = 'annotate-angle';
     reg.textContent = '@property --vibe-ai-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }';
     (document.head || document.documentElement).appendChild(reg);
   }
-  const host = document.createElement('vibe-annotate-root');
+  const host = document.createElement('annotate-root');
   host.style.cssText = 'position:absolute;top:0;left:0;width:0;height:0;z-index:2147483646;';
   const root = host.attachShadow({ mode: 'closed' });
   root.innerHTML = `<style>${CSS()}</style>
     <div class="layer" part="layer"><svg class="marks" xmlns="${NS}"></svg><div class="chips"></div></div>
-    <div class="bar" role="toolbar" aria-label="vibe-annotate">
-      <div class="grip" title="vibe-annotate · drag to move · Alt+A hides">✦</div>
+    <div class="bar" role="toolbar" aria-label="Annotate for Coding Agents">
+      <div class="grip" title="Annotate for Coding Agents · drag to move · Alt+A hides">✦</div>
       ${TOOLS.map((t) => `<button class="tool" data-tool="${t.id}" title="${t.label} (${t.key.toUpperCase()})" aria-label="${t.label}"><svg viewBox="0 0 24 24"><path d="${t.icon}"/></svg></button>`).join('')}
       <button class="tool" data-act="page" title="A note on the whole page" aria-label="Page note"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/></svg></button>
       <span class="sep"></span>
@@ -224,7 +224,9 @@
     showTip();
     const status = $('.status');
     status.className = `status ${connected ? 'ok' : 'off'}`;
-    status.title = connected ? 'Connected: notes save to your Claude session' : 'Not connected: notes are kept in this browser. Open the vibe-annotate panel.';
+    status.title = connected
+      ? 'Connected: notes save to your Claude session'
+      : 'Not connected: notes are kept in this browser. Open the Annotate for Coding Agents panel.';
   }
 
   /** Where a mark's number sits: off the corner of a box, at the tail of an arrow, never over its target. */
@@ -451,8 +453,8 @@
       noteLine.textContent = n.text;
     }
     const atBottom = bodyEl.scrollHeight - bodyEl.scrollTop - bodyEl.clientHeight < 40;
-    const done = globalThis.VibeAnnotateDone?.card(jobs, n.id);
-    msgsEl.replaceChildren(...globalThis.VibeAnnotateDone.weave(thread, done || null, (m) => bubble(m, n), doneCard), ...(l ? [liveBubble(l)] : []));
+    const done = globalThis.AnnotateDone?.card(jobs, n.id);
+    msgsEl.replaceChildren(...globalThis.AnnotateDone.weave(thread, done || null, (m) => bubble(m, n), doneCard), ...(l ? [liveBubble(l)] : []));
     if (atBottom || l || !msgsEl.dataset.seen) bodyEl.scrollTop = bodyEl.scrollHeight;
     msgsEl.dataset.seen = '1';
     // Grown past the bottom of the window (the conversation came in): move it up to stay on screen.
@@ -629,7 +631,8 @@
     if (doneUi.id !== c.job.id) return;
     doneUi.busy = false;
     if (r.status !== 200)
-      doneUi.error = r.body?.error === 'no-server' ? 'Not connected: open the vibe-annotate panel to connect.' : r.body?.error || 'Couldn’t do that';
+      doneUi.error =
+        r.body?.error === 'no-server' ? 'Not connected: open the Annotate for Coding Agents panel to connect.' : r.body?.error || 'Couldn’t do that';
     await refreshJobs();
     fillBox();
   }
@@ -776,7 +779,9 @@
       if (editing === id) {
         textarea.value = text;
         grow();
-        boxError(r.body?.error === 'no-server' ? 'Not connected: open the vibe-annotate panel to connect.' : r.body?.error || 'Claude couldn’t take that');
+        boxError(
+          r.body?.error === 'no-server' ? 'Not connected: open the Annotate for Coding Agents panel to connect.' : r.body?.error || 'Claude couldn’t take that',
+        );
       }
       fillBox();
       return;
@@ -860,7 +865,9 @@
     if (dirty) await save();
     const r = await call('POST', `/api/notes/${n.id}/${on ? 'archive' : 'unarchive'}`, {});
     if (r.status !== 200)
-      return boxError(r.body?.error === 'no-server' ? 'Not connected: open the vibe-annotate panel to connect.' : r.body?.error || 'Couldn’t do that');
+      return boxError(
+        r.body?.error === 'no-server' ? 'Not connected: open the Annotate for Coding Agents panel to connect.' : r.body?.error || 'Couldn’t do that',
+      );
     if (on && editing === n.id) close();
     await refreshPage();
   }

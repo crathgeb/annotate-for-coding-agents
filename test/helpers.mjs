@@ -1,4 +1,4 @@
-// Shared test helpers: a temp $VIBE_ANNOTATE_HOME and product repo, an in-process server, and requests
+// Shared test helpers: a temp $ANNOTATE_HOME and product repo, an in-process server, and requests
 // made as the extension (an extension origin and a token) or as a local script (the secret).
 import { execFileSync, spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
@@ -13,15 +13,15 @@ import { startServer } from '../lib/server.mjs';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const script = (name) => join(ROOT, 'scripts', name);
 
-/** The vibe-annotate extension's id (its manifest key fixes it) and its origin; and some other extension's. */
+/** The Annotate for Coding Agents extension's id (its manifest key fixes it) and its origin; and some other extension's. */
 export const EXT_ID = DEV_EXTENSION_ID;
 export const OTHER_ORIGIN = 'chrome-extension://ponmlkjihgfedcbaponmlkjihgfedcba';
 export const EXT_ORIGIN = `chrome-extension://${EXT_ID}`;
 export const SITE = 'http://localhost:3000';
 
-/** A fresh home and a git repo with one commit. Sets process.env.VIBE_ANNOTATE_HOME. */
+/** A fresh home and a git repo with one commit. Sets process.env.ANNOTATE_HOME. */
 export function sandbox() {
-  const base = mkdtempSync(join(tmpdir(), 'vibe-annotate-test-'));
+  const base = mkdtempSync(join(tmpdir(), 'annotate-test-'));
   const home = join(base, 'home');
   const repo = join(base, 'my-site');
   mkdirSync(join(repo, 'src'), { recursive: true });
@@ -30,9 +30,9 @@ export function sandbox() {
   g('init', '-q', '-b', 'main');
   g('-c', 'user.email=t@example.com', '-c', 'user.name=T', 'add', '.');
   g('-c', 'user.email=t@example.com', '-c', 'user.name=T', 'commit', '-q', '-m', 'init');
-  process.env.VIBE_ANNOTATE_HOME = home;
-  process.env.VIBE_ANNOTATE_CLAUDE_GRACE_MS = '200';
-  const env = { ...process.env, VIBE_ANNOTATE_HOME: home, VIBE_ANNOTATE_LISTEN_RETRY_MS: '200', VIBE_ANNOTATE_CLAUDE_GRACE_MS: '200' };
+  process.env.ANNOTATE_HOME = home;
+  process.env.ANNOTATE_CLAUDE_GRACE_MS = '200';
+  const env = { ...process.env, ANNOTATE_HOME: home, ANNOTATE_LISTEN_RETRY_MS: '200', ANNOTATE_CLAUDE_GRACE_MS: '200' };
   return { base, home, repo, env };
 }
 
@@ -71,7 +71,7 @@ export function req(port, method, path, { headers = {}, body } = {}) {
 }
 
 /** As a local script: the server's secret, no Origin. */
-export const local = (s, method, path, body) => req(s.port, method, path, { headers: { 'x-vibe-annotate-secret': s.srv.secret }, body });
+export const local = (s, method, path, body) => req(s.port, method, path, { headers: { 'x-annotate-secret': s.srv.secret }, body });
 
 /** The running server's local secret, as annotate.mjs reads it (server.json in the project folder). */
 export async function secretOf(port) {
@@ -88,7 +88,7 @@ export async function connectToken(port, origin = EXT_ORIGIN) {
   if (status === 200) return body.token;
   if (status !== 202) throw new Error(`connect failed: ${status} ${JSON.stringify(body)}`);
   const secret = await secretOf(port);
-  const ok = await req(port, 'POST', '/api/connect/approve', { headers: { 'x-vibe-annotate-secret': secret }, body: { code: body.code } });
+  const ok = await req(port, 'POST', '/api/connect/approve', { headers: { 'x-annotate-secret': secret }, body: { code: body.code } });
   if (ok.status !== 200) throw new Error(`approve failed: ${ok.status} ${JSON.stringify(ok.body)}`);
   const got = await req(port, 'GET', `/api/connect/${body.pending}`, { headers: { origin } });
   if (got.status !== 200) throw new Error(`collecting the token failed: ${got.status} ${JSON.stringify(got.body)}`);

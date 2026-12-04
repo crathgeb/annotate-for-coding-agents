@@ -13,7 +13,7 @@ import { EXT_ORIGIN, listener, req, run } from './helpers.mjs';
 
 /** A fresh repo with these files, and a home of its own. */
 function repo(files = {}) {
-  const base = mkdtempSync(join(tmpdir(), 'vibe-annotate-setup-'));
+  const base = mkdtempSync(join(tmpdir(), 'annotate-setup-'));
   const dir = join(base, 'shop');
   mkdirSync(dir, { recursive: true });
   for (const [f, body] of Object.entries(files)) {
@@ -22,7 +22,7 @@ function repo(files = {}) {
   }
   execFileSync('git', ['init', '-q'], { cwd: dir });
   const home = join(base, 'home');
-  return { dir, home, env: { ...process.env, VIBE_ANNOTATE_HOME: home, VIBE_ANNOTATE_LISTEN_RETRY_MS: '200' } };
+  return { dir, home, env: { ...process.env, ANNOTATE_HOME: home, ANNOTATE_LISTEN_RETRY_MS: '200' } };
 }
 
 const pkg = (scripts) => ({ 'package.json': { name: 'shop', scripts } });
@@ -133,7 +133,7 @@ describe('annotate.mjs setup', () => {
   it('reports status, and the listener hears when the extension connects', async () => {
     const r = repo({ ...pkg({ dev: 'vite --port 59124' }) });
     await run('annotate.mjs', ['setup'], r.env, r.dir);
-    process.env.VIBE_ANNOTATE_HOME = r.home;
+    process.env.ANNOTATE_HOME = r.home;
     const dir = join(r.home, 'projects', 'shop');
     const srv = await startServer({ dir, port: 0 });
     const L = listener(dir, r.env);

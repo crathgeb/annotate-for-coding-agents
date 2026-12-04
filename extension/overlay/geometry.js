@@ -1,7 +1,7 @@
 // Geometry for marks on a live page: a stable selector for an element, and anchoring a mark to the
 // element under it so it follows the element when the page reflows or reloads.
 //
-// A classic script (content scripts can't be modules): it defines globalThis.VibeAnnotateGeometry. The
+// A classic script (content scripts can't be modules): it defines globalThis.AnnotateGeometry. The
 // tests load it in a vm context with a small DOM stand-in.
 (function () {
   const MAX_DEPTH = 8;
@@ -133,5 +133,5 @@
     return out;
   }
 
-  globalThis.VibeAnnotateGeometry = { selectorFor, textOf, htmlOf, docRect, anchorPoint, relativeTo, follow, bounds, simplify };
+  globalThis.AnnotateGeometry = { selectorFor, textOf, htmlOf, docRect, anchorPoint, relativeTo, follow, bounds, simplify };
 })();

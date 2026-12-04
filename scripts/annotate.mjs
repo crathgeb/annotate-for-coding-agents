@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// vibe-annotate's command line. Node built-ins only.
+// Annotate for Coding Agents' command line. Node built-ins only.
 //
 //   node annotate.mjs setup [--origin URL] [--name NAME] [--json]   find the dev server, check what's
 //                                                             installed, and create or update the project
@@ -96,7 +96,7 @@ if (cmd === 'setup') {
   const repo = repoRoot();
   const report = { repo, problems: [], notes: [] };
   const [major] = process.versions.node.split('.').map(Number);
-  if (major < 20) report.problems.push(`Node ${process.versions.node} is too old: vibe-annotate needs Node 20 or newer.`);
+  if (major < 20) report.problems.push(`Node ${process.versions.node} is too old: Annotate for Coding Agents needs Node 20 or newer.`);
 
   // The site.
   let site;
@@ -133,7 +133,7 @@ if (cmd === 'setup') {
   report.claude = claudePath || null;
   if (!claudePath)
     report.problems.push(
-      "Claude Code's `claude` command isn't on this PATH, so chat in the panel can't run. Set VIBE_ANNOTATE_CLAUDE to its full path before serving.",
+      "Claude Code's `claude` command isn't on this PATH, so chat in the panel can't run. Set ANNOTATE_CLAUDE to its full path before serving.",
     );
   report.git = quiet('git', ['rev-parse', '--is-inside-work-tree'], repo) === 'true';
   if (!report.git) report.notes.push("This isn't a git repository: Undo and Fix in a worktree need one.");
@@ -157,8 +157,8 @@ if (cmd === 'setup') {
     process.exit(report.problems.length && !report.project ? 1 : 0);
   }
   const line = (k, v) => console.log(`  ${k.padEnd(10)}${v}`);
-  if (report.project) console.log(`vibe-annotate: ${report.project.created ? 'set up' : 'updated'} "${report.project.name}" for ${repo}`);
-  else console.log(`vibe-annotate: couldn't set up ${repo} yet`);
+  if (report.project) console.log(`annotate: ${report.project.created ? 'set up' : 'updated'} "${report.project.name}" for ${repo}`);
+  else console.log(`annotate: couldn't set up ${repo} yet`);
   if (site)
     line(
       'site',
@@ -174,7 +174,7 @@ if (cmd === 'setup') {
   for (const n of report.notes) console.log(`  note     ${n}`);
   if (report.project)
     console.log(
-      `next: start the server in the background (annotate.mjs serve), listen with the Monitor tool (listen.mjs), report trackers (annotate.mjs capabilities --tracker id:Name), and tell the user to press Connect in the vibe-annotate side panel.`,
+      `next: start the server in the background (annotate.mjs serve), listen with the Monitor tool (listen.mjs), report trackers (annotate.mjs capabilities --tracker id:Name), and tell the user to press Connect in the Annotate for Coding Agents side panel.`,
     );
   process.exit(report.project ? 0 : 1);
 } else if (cmd === 'status') {
@@ -182,7 +182,7 @@ if (cmd === 'setup') {
   try {
     dir = resolveProject(projectArg);
   } catch (err) {
-    console.log(o.json ? JSON.stringify({ project: null, error: err.message }) : `vibe-annotate: ${err.message}`);
+    console.log(o.json ? JSON.stringify({ project: null, error: err.message }) : `annotate: ${err.message}`);
     process.exit(1);
   }
   const p = loadProject(dir);
@@ -202,10 +202,10 @@ if (cmd === 'setup') {
   const status = { project: p.name, dir, repo: p.repo, origins: p.origins, server: port ? `http://127.0.0.1:${port}/` : null, ...(info || {}) };
   if (o.json) console.log(JSON.stringify(status, null, 2));
   else {
-    console.log(`vibe-annotate: "${p.name}" (${p.origins.join(', ') || 'no sites'})`);
+    console.log(`annotate: "${p.name}" (${p.origins.join(', ') || 'no sites'})`);
     console.log(`  server    ${status.server || 'not running: annotate.mjs serve'}`);
     if (info) {
-      console.log(`  extension ${info.connected ? 'connected' : 'not connected yet: press Connect in the vibe-annotate side panel'}`);
+      console.log(`  extension ${info.connected ? 'connected' : 'not connected yet: press Connect in the Annotate for Coding Agents side panel'}`);
       console.log(`  claude    ${info.claude.listening ? 'listening' : 'not listening: run listen.mjs under the Monitor tool'}`);
       console.log(`  actions   ${info.actions.join(', ')}`);
       console.log(`  jobs      ${info.jobs} waiting or running`);
@@ -215,22 +215,22 @@ if (cmd === 'setup') {
   const bad = (o.origin || []).filter((x) => !normalizeOrigin(x));
   if (bad.length) usage(`not a site address: ${bad.join(', ')}`);
   const { dir, project: p, created } = initProject({ repo: repoRoot(), name: o.name, origins: o.origin || [] });
-  console.log(`vibe-annotate: ${created ? 'created' : 'updated'} "${p.name}" for ${p.repo}`);
+  console.log(`annotate: ${created ? 'created' : 'updated'} "${p.name}" for ${p.repo}`);
   console.log(`  folder  ${dir}`);
   console.log(`  sites   ${p.origins.join(', ') || '(none yet: add one with --origin http://localhost:3000)'}`);
 } else if (cmd === 'serve') {
   const dir = project();
   const running = await findServer(dir);
   if (running) {
-    console.log(`vibe-annotate: already serving "${loadProject(dir).name}" at http://127.0.0.1:${running}/`);
+    console.log(`annotate: already serving "${loadProject(dir).name}" at http://127.0.0.1:${running}/`);
     process.exit(0);
   }
   const s = await startServer({ dir, port: o.port ? Number(o.port) : undefined, quiet: false });
   const p = loadProject(dir);
-  console.log(`vibe-annotate: serving "${p.name}" at ${s.url} (protocol ${PROTOCOL})`);
+  console.log(`annotate: serving "${p.name}" at ${s.url} (protocol ${PROTOCOL})`);
   console.log(`  sites   ${p.origins.join(', ') || '(none: add one with annotate.mjs origins --add <url>)'}`);
   if (!s.app.pairing.connected())
-    console.log(`  connect  open the site, click the vibe-annotate button in Chrome's toolbar, and press Connect beside "${p.name}".`);
+    console.log(`  connect  open the site, click the Annotate for Coding Agents button in Chrome's toolbar, and press Connect beside "${p.name}".`);
   const stop = () => s.close().then(() => process.exit(0));
   process.on('SIGINT', stop);
   process.on('SIGTERM', stop);
@@ -276,7 +276,7 @@ if (cmd === 'setup') {
   }
   const on = body.actions.filter((a) => a.available).map((a) => a.title);
   const off = body.actions.filter((a) => !a.available).map((a) => `${a.title} (${a.hint})`);
-  console.log(`vibe-annotate: the panel offers ${on.join(', ')}.`);
+  console.log(`annotate: the panel offers ${on.join(', ')}.`);
   if (off.length) console.log(`  not available: ${off.join('; ')}`);
 } else if (cmd === 'approve' || cmd === 'deny') {
   if (!/^\d{4}$/.test(code || '')) usage(`${cmd} which request? pass the 4-digit code the panel shows`);
@@ -289,15 +289,15 @@ if (cmd === 'setup') {
   }
   console.log(
     cmd === 'approve'
-      ? `vibe-annotate: approved: the browser showing code ${code} is connected to "${loadProject(dir).name}".`
-      : `vibe-annotate: denied the request with code ${code}.`,
+      ? `annotate: approved: the browser showing code ${code} is connected to "${loadProject(dir).name}".`
+      : `annotate: denied the request with code ${code}.`,
   );
 } else if (cmd === 'requests') {
   const dir = project();
   const port = (await findServer(dir)) || usage('no server is running for this project (start it with annotate.mjs serve)');
   const { body } = await call(port, dir, 'GET', '/api/connect/requests');
   const list = body?.requests || [];
-  if (!list.length) console.log('vibe-annotate: no connection requests are waiting.');
+  if (!list.length) console.log('annotate: no connection requests are waiting.');
   for (const r of list) console.log(`code ${r.code}  asked at ${r.at}`);
 } else if (cmd === 'list') {
   for (const p of listProjects()) console.log(`${p.name}  ${p.repo}  ${(p.origins || []).join(', ')}`);

@@ -1,4 +1,4 @@
-/* vibe-annotate's welcome tab, opened once on install. The panel's dark look: these tokens are copied from
+/* Annotate for Coding Agents' welcome tab, opened once on install. The panel's dark look: these tokens are copied from
    panel/panel.css (the two pages don't share a stylesheet). */
 
 :root {
@@ -178,10 +178,8 @@ button {
   font-weight: 650;
   font-size: 15px;
 }
-.wl-brand i {
-  font-style: normal;
-  color: var(--l2);
-  font-size: 18px;
+.wl-brand img {
+  display: block;
 }
 .wl-brand small {
   color: var(--faint);
@@ -298,7 +296,8 @@ button {
   font-weight: 600;
 }
 .tb {
-  color: var(--l2);
+  display: inline-block;
+  vertical-align: -2px;
 }
 .wl-sm {
   margin: 0;

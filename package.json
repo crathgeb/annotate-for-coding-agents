@@ -1,14 +1,14 @@
 {
-  "name": "vibe-annotate",
+  "name": "annotate-for-coding-agents",
   "version": "0.1.2",
   "private": true,
   "description": "Annotate a live website in Chrome and hand the notes to a Claude Code session: chat about the page, fix it now, fix it in a worktree, or file it in your tracker.",
   "license": "MIT",
   "author": "Chris Rathgeb",
-  "homepage": "https://github.com/crathgeb/vibe-annotate",
+  "homepage": "https://github.com/crathgeb/annotate-for-coding-agents",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/crathgeb/vibe-annotate.git"
+    "url": "git+https://github.com/crathgeb/annotate-for-coding-agents.git"
   },
   "type": "module",
   "engines": {
@@ -16,12 +16,13 @@
   },
   "scripts": {
     "test": "node --test --test-concurrency=1 test/*.test.mjs",
+    "package": "node scripts/package-extension.mjs",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "bin": {
-    "vibe-annotate": "scripts/annotate.mjs"
+    "annotate": "scripts/annotate.mjs"
   },
   "optionalDependencies": {
     "playwright-core": "^1.64.1"

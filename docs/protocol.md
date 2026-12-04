@@ -1,12 +1,12 @@
-# vibe-annotate protocol, version 1
+# Annotate for Coding Agents protocol, version 1
 
-The contract between the **vibe-annotate extension** (from the Chrome Web Store) and a **companion**: a local server, a listener and a coding agent that works the jobs. The Claude Code plugin in this repo is the first companion; anyone can write another (for Codex, Cursor, …) against this document.
+The contract between the **Annotate for Coding Agents extension** (from the Chrome Web Store) and a **companion**: a local server, a listener and a coding agent that works the jobs. The Claude Code plugin in this repo is the first companion; anyone can write another (for Codex, Cursor, …) against this document.
 
 The extension and the companion update separately, so neither may assume the other is current. `/api/health` reports `protocol`; the extension refuses to talk to a server with a protocol it doesn't speak and says which side to update. Breaking changes bump the number; additions (new fields, new routes, new event types) don't, and both sides ignore what they don't recognise.
 
 ## Vocabulary
 
-- **Project**: one product repo, and the sites (origins) that serve it: `http://localhost:3000`, `https://staging.example.com`. It lives at `~/.vibe-annotate/projects/<repo>/` (`$VIBE_ANNOTATE_HOME` replaces `~/.vibe-annotate`).
+- **Project**: one product repo, and the sites (origins) that serve it: `http://localhost:3000`, `https://staging.example.com`. It lives at `~/.annotate-for-coding-agents/projects/<repo>/` (`$ANNOTATE_HOME` replaces `~/.annotate-for-coding-agents`).
 - **Page**: one URL's origin + path, without query or hash. Notes belong to a page.
 - **Note**: a mark on a page (pin, box, ellipse, arrow, pen, sticky, or a note on the whole page) with the user's words, the element under it, and a thread.
 - **Thread**: the messages on a note, from `you` and from `claude`.
@@ -19,7 +19,7 @@ The server listens on `127.0.0.1`, on the first free port from **4590** to **460
 
 ```
 GET /api/health
-→ 200 { "app": "vibe-annotate", "protocol": 1, "name": "My site", "origins": ["http://localhost:3000"], "dir": "…", "repo": "/path/to/the/site/repo", "connected": true, "listening": true }
+→ 200 { "app": "annotate-for-coding-agents", "protocol": 1, "name": "My site", "origins": ["http://localhost:3000"], "dir": "…", "repo": "/path/to/the/site/repo", "connected": true, "listening": true }
 ```
 
 `/api/health` answers anyone, with CORS headers only for the extension. `repo`: the site's repo, shown on the welcome tab; `connected`: the extension has connected before; `listening`: a Claude session is listening for jobs.
@@ -31,25 +31,25 @@ Any web page can send requests to 127.0.0.1, and a companion can run an agent wi
 | Caller | How it proves it |
 |---|---|
 | **The extension** | `Authorization: Bearer <token>` from connecting (EventSource can't set headers, so `/api/stream` also takes `?token=<token>`). If the request carries an `Origin`, it must be `chrome-extension://<the extension's id>`; Chrome leaves `Origin` off some of an extension's GET requests, so it isn't required. |
-| **The companion's own scripts** | No `Origin` header, and `x-vibe-annotate-secret: <secret>`, where the secret is in `server.json` in the project folder (mode 0600). |
+| **The companion's own scripts** | No `Origin` header, and `x-annotate-secret: <secret>`, where the secret is in `server.json` in the project folder (mode 0600). |
 
 A request with any other `Origin` (a web page, another extension, `null`) gets **403**; a request without valid credentials gets **401**. The server also refuses any `Host` but `127.0.0.1` or `localhost` (DNS rebinding). Routes for the session (marked *local* below) refuse the extension with 403.
 
 ### Connecting
 
-There is no code to type. The server accepts only the vibe-annotate extension, by its id: Chrome sets an extension's `Origin` itself, so no web page can send it, and no store extension can take another's id. But any *program* on the machine can send any `Origin` it likes, so the `Origin` alone doesn't get a token:
+There is no code to type. The server accepts only the Annotate for Coding Agents extension, by its id: Chrome sets an extension's `Origin` itself, so no web page can send it, and no store extension can take another's id. But any *program* on the machine can send any `Origin` it likes, so the `Origin` alone doesn't get a token:
 
 - **Right after setup** (`annotate.mjs setup`, for 15 minutes: `pairUntil` in `project.json`), the first Connect gets its token at once and closes the window. The first-run flow stays one click.
 - **Any other Connect waits for approval.** It gets a pending id (a secret) and a 4-digit code, which the panel shows. The listener tells the Claude session, which asks the user whether their panel shows that code, and only then runs `annotate.mjs approve <code>` (or `deny`). The extension polls for its token.
 
-- **The ids:** the unpacked build's, `ildbejnmicheddhpehjkiabgcjnnfble` (the `key` in `extension/manifest.json` fixes it), accepted until the Chrome Web Store's ids are set, and after that only when `$VIBE_ANNOTATE_EXTENSION_IDS` names it; the store's, once published; and any in `$VIBE_ANNOTATE_EXTENSION_IDS` (comma-separated) for another build.
+- **The ids:** the unpacked build's, `ildbejnmicheddhpehjkiabgcjnnfble` (the `key` in `extension/manifest.json` fixes it), accepted until the Chrome Web Store's ids are set, and after that only when `$ANNOTATE_EXTENSION_IDS` names it; the store's, once published; and any in `$ANNOTATE_EXTENSION_IDS` (comma-separated) for another build.
 - **The list:** the side panel probes ports 4590–4609 and lists every server by its `name`, `origins` and whether Claude is `listening`. The server whose project lists the tab's site is offered with **Connect**; for a site no project lists, every server is offered with **Use for this site**, which connects and adds the site (`POST /api/origins`).
 
 ```
 POST /api/connect   (Origin: chrome-extension://<the extension's id>)
 → 200 { "token": "…", "protocol": 1 }                 within the window after setup
 → 202 { "pending": "<id>", "code": "4821", "protocol": 1 }   otherwise: show the code, then poll
-→ 403 { "error": "only the vibe-annotate extension can connect" }
+→ 403 { "error": "only the Annotate for Coding Agents extension can connect" }
 → 429 { "error": "…" }                                five requests are waiting already
 
 GET /api/connect/<pending id>      (no Origin, or the extension's)

@@ -2,7 +2,7 @@
 // a PR, Merge it, Undo…). One set of rules for the side panel and the note's box on the page, which each
 // draw it their own way.
 //
-// A classic script (content scripts can't be modules): it defines globalThis.VibeAnnotateDone. The panel
+// A classic script (content scripts can't be modules): it defines globalThis.AnnotateDone. The panel
 // loads it with a <script> tag before panel.js.
 (function () {
   const ACTIVE = ['queued', 'offered', 'running'];
@@ -143,5 +143,5 @@
     return items;
   }
 
-  globalThis.VibeAnnotateDone = { card, changed, place, weave };
+  globalThis.AnnotateDone = { card, changed, place, weave };
 })();

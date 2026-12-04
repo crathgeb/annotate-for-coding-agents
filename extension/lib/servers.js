@@ -15,7 +15,7 @@ async function health(port, ms = 600) {
     const r = await fetch(`${base(port)}/api/health`, { signal: ctl.signal, cache: 'no-store' });
     if (!r.ok) return null;
     const j = await r.json();
-    return j?.app === 'vibe-annotate' ? { port, ...j } : null;
+    return j?.app === 'annotate-for-coding-agents' ? { port, ...j } : null;
   } catch {
     return null;
   } finally {
@@ -23,7 +23,7 @@ async function health(port, ms = 600) {
   }
 }
 
-/** Every vibe-annotate server running on this machine. */
+/** Every Annotate for Coding Agents server running on this machine. */
 export async function allServers() {
   const ports = Array.from({ length: PORT_TRIES }, (_, i) => FIRST_PORT + i);
   return (await Promise.all(ports.map((p) => health(p)))).filter(Boolean);

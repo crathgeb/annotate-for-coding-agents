@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Welcome to vibe-annotate</title>
+<title>Welcome to Annotate for Coding Agents</title>
 <link rel="stylesheet" href="welcome.css">
 <script type="module" src="welcome.js"></script>
 </head>
 <body>
 <main class="wl">
   <div class="wl-in">
-    <div class="wl-brand"><i>✦</i>vibe-annotate<small id="version"></small></div>
+    <div class="wl-brand"><img src="../icons/mark.svg" alt="" width="24" height="24">Annotate for Coding Agents<small id="version"></small></div>
     <h1 class="wl-h" id="title">Four things and you're drawing</h1>
     <p class="wl-sub" id="sub">Each one ticks itself as it happens. Keep this tab open.</p>
 
@@ -19,8 +19,8 @@
         <span class="wl-n">1</span>
         <div class="wl-main">
           <div class="wl-t">Pin it to your toolbar<span class="st wait" id="st-1">Not pinned yet</span></div>
-          <p class="wl-d" id="d-1-done" hidden>The <span class="tb">✦</span> is in your toolbar. Click it on your site to open the panel.</p>
-          <p class="wl-d" id="d-1-todo">Open Chrome's puzzle-piece menu <b>⧉</b> in the toolbar, then click the pin beside <b>vibe-annotate</b>. The <span class="tb">✦</span> opens the panel on your site.</p>
+          <p class="wl-d" id="d-1-done" hidden>The <img class="tb" src="../icons/mark.svg" alt="the extension's icon" width="14" height="14"> is in your toolbar. Click it on your site to open the panel.</p>
+          <p class="wl-d" id="d-1-todo">Open Chrome's puzzle-piece menu <b>⧉</b> in the toolbar, then click the pin beside <b>Annotate for Coding Agents</b>. The <img class="tb" src="../icons/mark.svg" alt="the extension's icon" width="14" height="14"> opens the panel on your site.</p>
         </div>
       </div>
 
@@ -30,7 +30,7 @@
           <div class="wl-t">Install the Claude Code plugin<span class="wl-once" id="once-2">once per machine</span><span class="st wait" id="st-2">Ticks with step 4</span></div>
           <div class="wl-body" id="body-2">
             <p class="wl-d">The extension talks to Claude through a small plugin. Paste these into <b>Claude Code</b>:</p>
-            <div class="vp-code wl-cmds"><span id="cmds">/plugin marketplace add crathgeb/vibe-annotate<br>/plugin install vibe-annotate@vibe-annotate</span><button class="vp-copy" id="copy-cmds" type="button">Copy both</button></div>
+            <div class="vp-code wl-cmds"><span id="cmds">/plugin marketplace add crathgeb/annotate-for-coding-agents<br>/plugin install annotate-for-coding-agents@annotate-for-coding-agents</span><button class="vp-copy" id="copy-cmds" type="button">Copy both</button></div>
           </div>
         </div>
       </div>
@@ -49,8 +49,8 @@
         <div class="wl-main">
           <div class="wl-t">Open the site's repo in Claude Code and ask it<span class="st live" id="st-4"><span class="vp-pulse"></span>Looking for Claude…</span></div>
           <div class="wl-body" id="body-4">
-            <div class="vp-code wl-say"><span id="say">set up vibe-annotate</span><span class="wl-once">plain words, not a slash command</span><button class="vp-copy" id="copy-say" type="button">Copy</button></div>
-            <p class="wl-d wl-or">Claude finds your dev server and starts listening for your notes. Prefer a command? <code>/vibe-annotate setup</code> does the same.</p>
+            <div class="vp-code wl-say"><span id="say">set up Annotate for Coding Agents</span><span class="wl-once">plain words, not a slash command</span><button class="vp-copy" id="copy-say" type="button">Copy</button></div>
+            <p class="wl-d wl-or">Claude finds your dev server and starts listening for your notes. Prefer a command? <code>/annotate setup</code> does the same.</p>
           </div>
           <div class="wl-servers" id="servers" hidden></div>
         </div>
@@ -63,7 +63,7 @@
         <div class="wl-t">Now press Connect on your site</div>
         <p class="wl-d" id="go-d"></p>
         <button class="vp-btn wl-go" id="go" type="button"></button>
-        <p class="wl-sm" id="go-hint" hidden>Click <span class="tb">✦</span> in the toolbar to open the panel.</p>
+        <p class="wl-sm" id="go-hint" hidden>Click <img class="tb" src="../icons/mark.svg" alt="the extension's icon" width="14" height="14"> in the toolbar to open the panel.</p>
       </div>
     </div>
 

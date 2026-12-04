@@ -66,7 +66,13 @@ function pill() {
 // ---------- the switcher: which Claude server this site's notes go to ----------
 
 function switcherName() {
-  $('#sw-name').textContent = server ? server.name : picking === 'pick' ? 'Pick a project' : origin && picking !== 'none' ? 'Not connected' : 'vibe-annotate';
+  $('#sw-name').textContent = server
+    ? server.name
+    : picking === 'pick'
+      ? 'Pick a project'
+      : origin && picking !== 'none'
+        ? 'Not connected'
+        : 'Annotate for Coding Agents';
   $('#switcher').title = server ? `${server.name} · ${server.origins.join(', ')}` : 'Claude servers';
 }
 
@@ -167,7 +173,7 @@ async function refresh() {
     const newer = server.protocol > Math.max(...PROTOCOLS);
     $('#protocol-text').textContent = newer
       ? `The Claude plugin speaks a newer protocol (${server.protocol}) than this extension. Chrome updates extensions by itself; to update now, open chrome://extensions and press Update.`
-      : `This extension needs a newer vibe-annotate plugin. In Claude Code, run /plugin update vibe-annotate, then restart the server.`;
+      : `This extension needs a newer Annotate for Coding Agents plugin. In Claude Code, run /plugin update annotate-for-coding-agents, then restart the server.`;
     return showView('protocol');
   }
   if (why === 'unconnected') return showServers(server);
@@ -175,7 +181,7 @@ async function refresh() {
 }
 
 /**
- * Every vibe-annotate server running on this machine. With `here` (the server whose project lists this
+ * Every Annotate for Coding Agents server running on this machine. With `here` (the server whose project lists this
  * site), just that one, to Connect to. Without it, all of them, to pick which project the site belongs to.
  * With none running yet, the steps to take in Claude Code; the panel watches and moves on by itself.
  */
@@ -789,11 +795,8 @@ function renderThread() {
   const atBottom = v.scrollHeight - v.scrollTop - v.clientHeight < 60;
   const l = liveOf(thread);
   // The Done card sits in the conversation where its job finished (lib/done.js), not pinned to the end.
-  const done = n && globalThis.VibeAnnotateDone.card(jobs, n.id);
-  $('#msgs').replaceChildren(
-    ...globalThis.VibeAnnotateDone.weave(messagesOf(thread), done, (m) => messageEl(m, thread), doneCardEl),
-    ...(l ? [liveEl(l)] : []),
-  );
+  const done = n && globalThis.AnnotateDone.card(jobs, n.id);
+  $('#msgs').replaceChildren(...globalThis.AnnotateDone.weave(messagesOf(thread), done, (m) => messageEl(m, thread), doneCardEl), ...(l ? [liveEl(l)] : []));
   renderJobActions($('#job-actions'), n, !!done);
   if (atBottom || l) v.scrollTop = v.scrollHeight;
   markSeen(thread);
@@ -897,7 +900,55 @@ function doneCardEl(c) {
     }
     return el;
   }
-  if (!c.buttons.length) return el;
+  if (!c.undone && !err) finished(c.job.id);
+  if (c.buttons.length) el.appendChild(doneActions(c));
+  if (!c.undone && rateDue()) el.appendChild(rateEl());
+  return el;
+}
+
+// After a few finished fixes, one quiet line under the Done card asks for a rating, until it's used or
+// dismissed. Store installs only: an unpacked build has no listing to rate.
+const RATE_AFTER = 3;
+const rating = { url: '', finished: [], dismissed: false };
+chrome.management
+  .getSelf()
+  .then(async (self) => {
+    if (self.installType !== 'normal') return;
+    const { rating: saved } = await chrome.storage.local.get('rating').catch(() => ({}));
+    Object.assign(rating, saved || {}, { url: `https://chromewebstore.google.com/detail/${chrome.runtime.id}/reviews` });
+    render();
+  })
+  .catch(() => {});
+const saveRating = () => chrome.storage.local.set({ rating: { finished: rating.finished, dismissed: rating.dismissed } }).catch(() => {});
+/** A job that finished well, counted once. */
+function finished(id) {
+  if (!rating.url || rating.finished.includes(id)) return;
+  rating.finished = [...rating.finished, id].slice(-20);
+  saveRating();
+}
+const rateDue = () => !!rating.url && !rating.dismissed && rating.finished.length >= RATE_AFTER;
+function rateEl() {
+  const p = Object.assign(document.createElement('p'), { className: 'dc-rate' });
+  const a = Object.assign(document.createElement('a'), {
+    href: rating.url,
+    target: '_blank',
+    rel: 'noopener noreferrer',
+    textContent: 'Rate it on the Chrome Web Store',
+  });
+  const no = Object.assign(document.createElement('button'), { className: 'link', textContent: 'Not now' });
+  const done = () => {
+    rating.dismissed = true;
+    saveRating();
+    render();
+  };
+  a.addEventListener('click', done);
+  no.addEventListener('click', done);
+  p.append(document.createTextNode('Finding this useful? '), a, no);
+  return p;
+}
+
+/** A Done card's row of buttons. */
+function doneActions(c) {
   const row = document.createElement('div');
   row.className = 'dc-actions';
   for (const b of c.buttons) {
@@ -915,8 +966,7 @@ function doneCardEl(c) {
     });
     row.appendChild(btn);
   }
-  el.appendChild(row);
-  return el;
+  return row;
 }
 
 /** A Done card's button pressed. */
@@ -1336,7 +1386,7 @@ async function openSettings() {
   $('#set-shots-h').textContent = always ? 'Allowed on every page' : 'After a click, until the page reloads';
   $('#set-shots-p').textContent = always
     ? 'Claude gets a screenshot with your first question and with notes you send.'
-    : 'Chrome allows one after you click the vibe-annotate button or press Alt+A. Allowing them always asks Chrome for access to every site.';
+    : 'Chrome allows one after you click the Annotate for Coding Agents button or press Alt+A. Allowing them always asks Chrome for access to every site.';
   $('#set-shots-go').textContent = always ? 'Turn off' : 'Allow always';
   $('#set-shots-go').onclick = async () => {
     if (always) await chrome.permissions.remove({ origins: ['<all_urls>'] });
@@ -1392,7 +1442,7 @@ async function openSettings() {
   );
 
   const m = chrome.runtime.getManifest();
-  $('#set-about').textContent = `vibe-annotate ${m.version} · protocol ${PROTOCOLS.join(', ')}`;
+  $('#set-about').textContent = `Annotate for Coding Agents ${m.version} · protocol ${PROTOCOLS.join(', ')}`;
 }
 
 $('#set-tools-on-load').addEventListener('change', (e) => saveSettings({ toolsOnLoad: e.target.checked }));

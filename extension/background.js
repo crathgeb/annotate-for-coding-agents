@@ -36,7 +36,7 @@ chrome.runtime.onStartup.addListener(syncSiteScripts);
 chrome.permissions.onAdded.addListener(syncSiteScripts);
 chrome.permissions.onRemoved.addListener(syncSiteScripts);
 
-const SITE_SCRIPT = 'vibe-annotate-sites';
+const SITE_SCRIPT = 'annotate-sites';
 
 /**
  * Localhost is in the manifest. Every other site the user added (an optional host permission) gets the

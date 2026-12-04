@@ -61,7 +61,7 @@ if (o.state) {
     status: 0,
     body: { error: e.message },
   }));
-  if (status === 200) console.log(`vibe-annotate: told the panel that Claude is ${o.state}${o.message ? `: ${o.message}` : ''}`);
+  if (status === 200) console.log(`annotate: told the panel that Claude is ${o.state}${o.message ? `: ${o.message}` : ''}`);
   else console.error(`listen: the server refused (${status}: ${body?.error || body})`);
   process.exit(status === 200 ? 0 : 1);
 }
@@ -75,7 +75,7 @@ const oneLine = (s, n = 200) => {
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
 function describe(ev) {
-  if (ev.type !== 'job') return `vibe-annotate: ${ev.type}`;
+  if (ev.type !== 'job') return `annotate: ${ev.type}`;
   const job = `node ${join(SCRIPTS, 'job.mjs')} ${dir}`;
   // The page's address, never its title: a title is the page's own text, and this line goes straight to Claude.
   const where = ev.url;
@@ -87,7 +87,7 @@ function describe(ev) {
         ? ' It works in its own git worktree and runs alongside anything.'
         : '';
   return (
-    `vibe-annotate: ${ev.actionTitle} job ${ev.id} on ${where}, ${plural(ev.notes, 'note')}${what}.${how} ` +
+    `annotate: ${ev.actionTitle} job ${ev.id} on ${where}, ${plural(ev.notes, 'note')}${what}.${how} ` +
     `Run \`${job} start ${ev.id}\`, then start a background subagent with the prompt "Read ${ev.pack} and do the job it describes.", ` +
     `and when it finishes pass its last lines (from SUMMARY: on) on stdin, never inside the command: \`${job} done ${ev.id} --report - <<'VIBE_REPORT'\` then the lines, then \`VIBE_REPORT\` (a FAILED: line fails the job).`
   );
@@ -102,7 +102,7 @@ async function checkStale(port) {
   if (!h?.body?.stale) return;
   staleSaid = true;
   console.log(
-    `vibe-annotate: the server for "${name}" is running older code than the plugin has now, so new things in the panel will fail. ` +
+    `annotate: the server for "${name}" is running older code than the plugin has now, so new things in the panel will fail. ` +
       'Restart it: stop the `annotate.mjs serve` background task and run `annotate.mjs serve` again. This listener reconnects by itself.',
   );
 }
@@ -114,7 +114,7 @@ for (;;) {
   if (!p) {
     misses++;
     if (misses >= GIVE_UP_AFTER) {
-      console.log(`vibe-annotate: the server for "${name}" has stopped; no longer listening. Start it again (annotate.mjs serve) and reconnect.`);
+      console.log(`annotate: the server for "${name}" has stopped; no longer listening. Start it again (annotate.mjs serve) and reconnect.`);
       process.exit(1);
     }
     await new Promise((r) => setTimeout(r, RETRY_MS));
@@ -127,7 +127,7 @@ for (;;) {
   await new Promise((done) => {
     const req = get({ host: HOST, port: p, path: '/api/claude/events', headers: { accept: 'text/event-stream', ...authHeaders(dir) } }, (res) => {
       if (res.statusCode !== 200) {
-        console.log(`vibe-annotate: the server for "${name}" refused the connection (${res.statusCode}).`);
+        console.log(`annotate: the server for "${name}" refused the connection (${res.statusCode}).`);
         process.exit(1);
       }
       res.setEncoding('utf8');
@@ -153,21 +153,21 @@ for (;;) {
           if (ev.type === 'hello') {
             if (!announced)
               console.log(
-                `vibe-annotate: connected to "${ev.name || name}" at http://${HOST}:${p}/ (${plural(ev.queued || 0, 'job')} waiting).` +
+                `annotate: connected to "${ev.name || name}" at http://${HOST}:${p}/ (${plural(ev.queued || 0, 'job')} waiting).` +
                   (ev.connected
                     ? ''
-                    : " The extension hasn't connected yet: tell the user to open their site, click the vibe-annotate button in Chrome's toolbar, and press Connect."),
+                    : " The extension hasn't connected yet: tell the user to open their site, click the Annotate for Coding Agents button in Chrome's toolbar, and press Connect."),
               );
             announced = true;
           } else if (ev.type === 'connect-request') {
             const annotate = `node ${join(SCRIPTS, 'annotate.mjs')}`;
             console.log(
-              `vibe-annotate: a browser asks to connect to "${name}" with code ${ev.code}. Ask the user whether they just pressed Connect and their side panel shows code ${ev.code}. ` +
+              `annotate: a browser asks to connect to "${name}" with code ${ev.code}. Ask the user whether they just pressed Connect and their side panel shows code ${ev.code}. ` +
                 `Only if they say yes, run \`${annotate} approve ${ev.code} ${dir}\`. If they didn't, or the code differs, run \`${annotate} deny ${ev.code} ${dir}\`: something else on this machine is trying to connect, so tell them. Never approve it without asking.`,
             );
           } else if (ev.type === 'connected') {
             console.log(
-              `vibe-annotate: the extension just connected to "${name}". It's ready: tell the user to draw on their site, ask about the page in the side panel, and press Send ▾ to choose what happens to a note.`,
+              `annotate: the extension just connected to "${name}". It's ready: tell the user to draw on their site, ask about the page in the side panel, and press Send ▾ to choose what happens to a note.`,
             );
           } else console.log(describe(ev));
         }

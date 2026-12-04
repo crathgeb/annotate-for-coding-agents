@@ -1,4 +1,4 @@
-/* vibe-annotate's side panel. The look: night ground, one blue accent, amber only for "needs you", green and red only where they mean something;
+/* Annotate for Coding Agents' side panel. The look: night ground, one blue accent, amber only for "needs you", green and red only where they mean something;
    chat as bubbles; the AI shimmer on whatever Claude is working on. Always dark. */
 
 :root {
@@ -1156,6 +1156,15 @@ select:focus {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.dc-rate {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.dc-rate a {
+  color: var(--l1);
+  margin-right: 10px;
 }
 .dc-actions {
   display: flex;

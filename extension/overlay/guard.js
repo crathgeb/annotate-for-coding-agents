@@ -1,5 +1,5 @@
 // Loads before the page's own scripts (document_start), so its listeners run first: while you type in a
-// vibe-annotate note box, the page's keyboard shortcuts never see your keys. The note box handles them
+// Annotate for Coding Agents note box, the page's keyboard shortcuts never see your keys. The note box handles them
 // (Enter sends, Esc closes); the letters still type, since nothing here prevents their default.
 // A classic script in the same isolated world as overlay.js, which it reaches through globalThis.
 (function () {
