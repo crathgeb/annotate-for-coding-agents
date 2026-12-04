@@ -1,0 +1,414 @@
+/* vibe-annotate's welcome tab, opened once on install. The panel's dark look: these tokens are copied from
+   panel/panel.css (the two pages don't share a stylesheet). */
+
+:root {
+  --bg: #0d1117;
+  --surface: #161b22;
+  --surface-2: #21262d;
+  --surface-3: #30363d;
+  --text: #e6edf3;
+  --muted: #8b949e;
+  --faint: #6e7681;
+  --border: #30363d;
+  --accent: #58a6ff;
+  --accent-text: #ffffff;
+  --accent-soft: rgba(88, 166, 255, 0.15);
+  --success: #3fb950;
+  --success-soft: rgba(63, 185, 80, 0.15);
+  --l1: #58a6ff;
+  --l2: #a371f7;
+  --l1-soft: rgba(88, 166, 255, 0.12);
+  --l2-soft: rgba(163, 113, 247, 0.12);
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --r-md: 8px;
+  --r-lg: 12px;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+[hidden] {
+  display: none !important;
+}
+button {
+  font: inherit;
+}
+
+/* From the side panel's look (the mock's .vp-* classes). */
+.vp-code {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 8px 10px;
+  font: 13px var(--mono);
+  color: var(--text);
+}
+.vp-code > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.vp-copy {
+  all: unset;
+  cursor: pointer;
+  font: 500 12px var(--font);
+  color: var(--l1);
+  flex: none !important;
+  white-space: nowrap;
+}
+.vp-copy:hover {
+  text-decoration: underline;
+}
+.vp-copy:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+.vp-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--l1);
+  box-shadow: 0 0 0 3px var(--l1-soft);
+  flex: none;
+}
+.vp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
+  font: 500 13px/1 var(--font);
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.vp-btn:hover {
+  background: color-mix(in srgb, var(--accent) 80%, transparent);
+}
+.vp-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.vp-item-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.vp-item-main b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.vp-item-main span {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.vp-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--faint);
+  margin-right: 5px;
+  vertical-align: 1px;
+}
+.vp-dot.on {
+  background: var(--success);
+}
+.vp-row-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  font-size: 12px;
+  font-weight: 700;
+}
+.vp-row-n.pg {
+  background: var(--l2-soft);
+  color: var(--l2);
+}
+
+/* The page. */
+.wl {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 var(--font);
+  padding: 0 16px 48px;
+}
+.wl-in {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 44px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.wl-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.wl-brand i {
+  font-style: normal;
+  color: var(--l2);
+  font-size: 18px;
+}
+.wl-brand small {
+  color: var(--faint);
+  font-weight: 400;
+  font-size: 12px;
+  margin-left: 2px;
+}
+.wl-h {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+.wl-sub {
+  margin: -8px 0 4px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.wl-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wl-step {
+  display: flex;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+}
+.wl-step.now {
+  border-color: rgba(88, 166, 255, 0.55);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.wl-step.later {
+  background: transparent;
+}
+.wl-n {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1.5px solid var(--surface-3);
+  color: var(--muted);
+}
+.wl-step.done .wl-n {
+  background: var(--success);
+  border-color: var(--success);
+  color: #0d1117;
+}
+.wl-step.now .wl-n {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.wl-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wl-t {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  flex-wrap: wrap;
+}
+.wl-t .st {
+  margin-left: auto;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.wl-t .st.ok {
+  color: var(--success);
+}
+.wl-t .st.wait {
+  color: var(--faint);
+}
+.wl-t .st.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+}
+.wl-step.later .wl-t {
+  color: var(--muted);
+}
+.wl-step.done .wl-t {
+  font-size: 14.5px;
+}
+.wl-step.done {
+  padding: 12px 18px;
+}
+.wl-d {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.wl-d b {
+  color: var(--text);
+  font-weight: 600;
+}
+.tb {
+  color: var(--l2);
+}
+.wl-sm {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.wl-once {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--faint);
+}
+.wl-cmds {
+  font-size: 12.5px;
+  line-height: 1.7;
+  align-items: flex-start;
+}
+.wl-cmds .vp-copy {
+  margin-top: 1px;
+}
+.wl-say {
+  font-family: var(--font);
+  font-size: 14px;
+}
+.wl-say .wl-once {
+  flex: none;
+  font: 12px var(--font);
+  color: var(--faint);
+}
+.wl-or {
+  font-size: 12.5px;
+}
+.wl-or code,
+.wl-c {
+  white-space: nowrap;
+  font: 12px var(--mono);
+  color: var(--text);
+  background: var(--surface-3);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.wl-live .vp-pulse,
+.wl-t .st.live .vp-pulse {
+  animation: wlp 1.4s ease-in-out infinite;
+}
+@keyframes wlp {
+  50% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wl-t .st.live .vp-pulse {
+    animation: none;
+  }
+}
+.wl-servers {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.wl-found {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--r-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.wl-found .vp-item-main span {
+  white-space: normal;
+}
+.wl-go {
+  align-self: flex-start;
+  height: 40px;
+  padding: 0 18px;
+  font-size: 14.5px;
+}
+.wl-step.go {
+  border-color: rgba(88, 166, 255, 0.55);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.wl-step.go .wl-n {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.wl-next {
+  font-size: 13px;
+  color: var(--muted);
+}
+.wl-foot {
+  font-size: 12.5px;
+  color: var(--faint);
+}
+
+@media (max-width: 520px) {
+  .wl-in {
+    padding-top: 28px;
+  }
+  .wl-h {
+    font-size: 24px;
+  }
+  .wl-step {
+    padding: 14px;
+    gap: 12px;
+  }
+  .wl-t .st {
+    margin-left: 0;
+  }
+  .wl-say {
+    flex-wrap: wrap;
+  }
+}

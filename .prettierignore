@@ -1,0 +1,6 @@
+node_modules/
+plans/
+docs/design/
+package-lock.json
+*.md
+*.html

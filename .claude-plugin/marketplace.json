@@ -1,0 +1,19 @@
+{
+  "name": "vibe-annotate",
+  "description": "vibe-annotate: mark up your live site and hand it to Claude",
+  "owner": {
+    "name": "crathgeb",
+    "url": "https://github.com/crathgeb"
+  },
+  "plugins": [
+    {
+      "name": "vibe-annotate",
+      "source": "./",
+      "description": "Companion to the vibe-annotate Chrome extension: a local server, a listener and the skills that work your notes.",
+      "homepage": "https://github.com/crathgeb/vibe-annotate",
+      "license": "MIT",
+      "keywords": ["annotation", "chrome-extension", "feedback"],
+      "category": "development"
+    }
+  ]
+}

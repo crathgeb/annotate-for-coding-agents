@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "vibe-annotate",
+  "version": "0.1.0",
+  "description": "Draw on the site you're developing, chat about the page, and send your notes to your Claude Code session.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7SDGY+KpFHpiiOdbwrP+A58tJPGQMIUYCaGzYRdaMm+gSPqUDta18Qm92tIiRKPEXFg8junf85ilpVOg9rGOBOox2CNJ77YswBXIxaXQdCKINLrfdpdWMi7uI/eiEVH/qHXlvwizXEii3AcVLjEYNC0Kax70ndIrlgyykPQLMxoPNm/kdycdiHr/nkdC/EbCqoaeT9k3MopsJYPykZDZt3rmhn0H8mm/FDCEiakN9Uep9fA0bs6iZ0QvzJSvhczyODJxfZsCCJ/WkWWOw8shRnyjBCDGw7xeK2/k8p8w6zlyBXf+Kl9MpuK+Fc/pYOB/749hTvJWWV3AQddaSo+B4wIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["sidePanel", "storage", "scripting", "activeTab"],
+  "host_permissions": ["http://localhost/*", "http://127.0.0.1/*"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+  "action": {
+    "default_title": "vibe-annotate"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["overlay/guard.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["lib/done.js", "overlay/geometry.js", "overlay/overlay.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-overlay": {
+      "suggested_key": {
+        "default": "Alt+A"
+      },
+      "description": "Show or hide the drawing tools on the page"
+    }
+  }
+}

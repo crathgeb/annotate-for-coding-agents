@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vibe-annotate</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header class="top">
+  <button class="switcher" id="switcher" aria-haspopup="menu" aria-expanded="false" title="Claude servers"><span class="sw-name" id="sw-name">Looking…</span><span class="icon i-down" aria-hidden="true"></span></button>
+  <!-- Claude's status, centred on the header's bottom line -->
+  <div class="pill" id="pill" data-state="off"><span class="dot"></span><span id="pill-text">Looking…</span></div>
+  <div class="top-right">
+    <button class="icon-btn" id="tools-btn" aria-pressed="true" title="Hide annotation tools (Alt+A)" aria-label="Annotation tools"><span class="icon i-pen"></span></button>
+    <button class="icon-btn" id="settings-btn" title="Settings" aria-label="Settings"><span class="icon i-gear"></span></button>
+  </div>
+</header>
+<!-- A conversation's ⋮: archive, unarchive, delete -->
+<div class="more-menu thread-menu" id="thread-menu" role="menu" hidden></div>
+<!-- The switcher: this site, and every Claude server running on this machine -->
+<div class="sw-menu" id="sw-menu" role="menu" hidden>
+  <p class="sw-site"><span class="k">This site</span><span id="sw-site"></span></p>
+  <p class="sw-k">Claude servers</p>
+  <ol class="sw-list" id="sw-list"></ol>
+  <p class="sw-none" id="sw-none" hidden>None running. In your site's repo, ask Claude Code to <b>set up vibe-annotate</b>.</p>
+  <div class="sw-foot"><button class="link" id="sw-refresh">Look again</button></div>
+</div>
+
+<!-- One of these views shows at a time -->
+<section class="view" id="v-nosite" hidden>
+  <h2>Open your site</h2>
+  <p>Switch to a tab with the site you're developing, such as <code>http://localhost:3000</code>.</p>
+  <p>For a staging or preview site, click the vibe-annotate button in Chrome's toolbar while you're on it.</p>
+</section>
+
+<section class="view" id="v-servers" hidden>
+  <h2 id="servers-h">Connect to Claude</h2>
+  <p id="servers-p"></p>
+  <p class="site-chip" id="servers-site" hidden><i aria-hidden="true"></i><span></span></p>
+  <p class="list-k" id="servers-k" hidden></p>
+  <ol class="rows servers" id="servers"></ol>
+  <!-- Connect: what connecting means -->
+  <ul class="why" id="servers-why" hidden>
+    <li><span class="icon i-check" aria-hidden="true"></span>Only this extension can connect: no code to type.</li>
+    <li><span class="icon i-check" aria-hidden="true"></span>Next time it connects by itself.</li>
+    <li><span class="icon i-check" aria-hidden="true"></span><span id="why-project">Your notes stay on this machine.</span></li>
+  </ul>
+  <!-- A site beyond this machine: Chrome asks first -->
+  <p class="perm" id="servers-perm" hidden><span class="icon i-info" aria-hidden="true"></span><span>Chrome will ask to let vibe-annotate read <b id="perm-host"></b>. Only this one site; you can remove it in Settings.</span></p>
+  <!-- No Claude server yet: install the plugin, then set up in the repo (the welcome tab's order) -->
+  <div class="setup" id="servers-none" hidden>
+    <div class="step-card">
+      <p class="step-k"><span class="n step-n">1</span>Install the plugin<span class="step-note">once per machine</span></p>
+      <p class="step-p">Paste these into Claude Code:</p>
+      <div class="code multi"><span class="code-text">/plugin marketplace add crathgeb/vibe-annotate
+/plugin install vibe-annotate@vibe-annotate</span><button class="link copy" data-copy="/plugin marketplace add crathgeb/vibe-annotate&#10;/plugin install vibe-annotate@vibe-annotate">Copy</button></div>
+    </div>
+    <div class="step-card">
+      <p class="step-k"><span class="n step-n">2</span>Then in your site's repo, say</p>
+      <div class="code"><span class="code-text">set up vibe-annotate</span><button class="link copy" data-copy="set up vibe-annotate">Copy</button></div>
+      <p class="step-p">Plain words, not a slash command. Claude finds your dev server, starts vibe-annotate's local server and listens for your notes.</p>
+    </div>
+    <p class="wait" id="servers-wait"><span class="th-pulse" aria-hidden="true"></span>Watching for Claude… this panel moves on by itself.</p>
+  </div>
+  <!-- Connect outside the window after setup: the user approves it in Claude Code -->
+  <p class="wait" id="servers-approve" hidden><span class="th-pulse" aria-hidden="true"></span><span>Approve it in Claude Code: it will ask whether this panel shows code <b id="approve-code"></b>.</span></p>
+  <p class="error" id="servers-error" hidden></p>
+  <button class="btn outline" id="retry" hidden>Look again</button>
+</section>
+
+<section class="view settings" id="v-settings" hidden>
+  <div class="thread-h">
+    <button class="back" id="settings-back" aria-label="Back"><span class="icon i-back"></span></button>
+    <h2>Settings</h2>
+  </div>
+
+  <div class="set-sec">
+    <p class="set-k">Annotation tools</p>
+    <label class="set-row"><span class="set-text"><b>Show them when a page opens</b><span>Off: they stay hidden until you press Alt+A or the pencil at the top.</span></span><input type="checkbox" class="toggle" id="set-tools-on-load"></label>
+    <div class="set-row"><span class="set-text"><b>Keyboard shortcut</b><span id="set-shortcut">Alt+A shows or hides them.</span></span><button class="btn outline" id="set-shortcut-go">Change</button></div>
+  </div>
+
+  <div class="set-sec">
+    <p class="set-k">Notes</p>
+    <label class="set-row"><span class="set-text"><b>Ask before deleting</b><span>Off: Delete removes a note and its conversation straight away.</span></span><input type="checkbox" class="toggle" id="set-ask-delete"></label>
+  </div>
+
+  <div class="set-sec">
+    <p class="set-k">Screenshots</p>
+    <div class="set-row"><span class="set-text"><b id="set-shots-h">Screenshots</b><span id="set-shots-p"></span></span><button class="btn outline" id="set-shots-go"></button></div>
+  </div>
+
+  <div class="set-sec">
+    <p class="set-k">Claude servers</p>
+    <ol class="set-list" id="set-servers"></ol>
+    <p class="set-empty" id="set-servers-none" hidden>Not connected to any yet.</p>
+  </div>
+
+  <div class="set-sec">
+    <p class="set-k">Sites you've added</p>
+    <ol class="set-list" id="set-sites"></ol>
+    <p class="set-empty" id="set-sites-none" hidden>Only this machine's sites (localhost). Staging and preview sites you add show here.</p>
+  </div>
+
+  <div class="set-sec">
+    <p class="set-k">About</p>
+    <p class="set-about" id="set-about"></p>
+  </div>
+</section>
+
+<section class="view" id="v-protocol" hidden>
+  <h2>Update needed</h2>
+  <p id="protocol-text"></p>
+</section>
+
+<section class="view ready" id="v-ready" hidden>
+  <!-- The inbox: the page chat and one row per note -->
+  <div class="scroll" id="inbox">
+    <!-- Connected, but no Claude session is listening: notes save, sent ones wait -->
+    <div class="banner warn" id="listen-notice" role="status" hidden>
+      <span class="icon i-warn" aria-hidden="true"></span>
+      <div class="banner-main">
+        <b>Claude isn't listening</b>
+        <p>The session was closed or stopped listening. Your notes still save here, and sent ones wait until Claude is back. In Claude Code, say:</p>
+        <div class="code"><span class="code-text">listen for my notes</span><button class="link copy" data-copy="listen for my notes">Copy</button></div>
+      </div>
+    </div>
+    <!-- First time: three steps that tick themselves, until they're done or dismissed -->
+    <div class="gs" id="get-started" hidden>
+      <div class="gs-h"><b>Get started</b><span class="gs-n" id="gs-n">0 of 3</span><button class="gs-x" id="gs-close" title="Don't show this again" aria-label="Dismiss Get started">✕</button></div>
+      <ol class="gs-steps">
+        <li class="gs-step" data-step="note"><i>1</i><span>Drop a pin and write a note<small>Press P, click, type.</small></span></li>
+        <li class="gs-step" data-step="sent"><i>2</i><span>Send it to Claude<small>Press Enter in the note box.</small></span></li>
+        <li class="gs-step" data-step="approved"><i>3</i><span>Approve a change<small>Ask for one; press Do it on Claude's proposal.</small></span></li>
+      </ol>
+    </div>
+    <div class="notice warn" id="stale-notice" hidden>
+      <span>This project's vibe-annotate server is running older code, so newer things here may not work. Ask its Claude session to restart the server.</span>
+    </div>
+    <div class="notice" id="shot-notice" hidden>
+      <span title="Chrome allows a screenshot after you click the vibe-annotate button or press Alt+A on the page, until it reloads. Allowing them always asks Chrome for access to all sites.">Claude can't see screenshots of this page.</span>
+      <button class="link" id="shot-allow">Allow</button>
+      <button class="link quiet" id="shot-later" aria-label="Dismiss">✕</button>
+    </div>
+    <div class="sec-h">
+      <h2>This page</h2>
+      <button class="btn" id="send-selected" hidden></button>
+    </div>
+    <ol class="rows" id="rows"></ol>
+    <div class="archived" id="archived" hidden>
+      <button class="arch-h" id="arch-toggle" aria-expanded="false"><span class="icon i-down" aria-hidden="true"></span>Archived <span class="count" id="arch-n"></span></button>
+      <ol class="rows" id="arch-rows" hidden></ol>
+    </div>
+    <p class="empty" id="empty">No notes on this page yet. Pick a tool on the page (P for a pin, B for a box), draw, and write what you think.</p>
+  </div>
+
+  <!-- One conversation, full height -->
+  <div class="scroll thread-view" id="thread-view" hidden>
+    <div class="thread-h">
+      <button class="back" id="back" aria-label="Back to all conversations"><span class="icon i-back"></span></button>
+      <span class="n" id="thread-n"></span>
+      <h2 id="thread-title"></h2>
+      <span class="badge" id="thread-status"></span>
+      <button class="more" id="thread-more" aria-haspopup="menu" aria-expanded="false" aria-label="Manage this conversation"><span class="icon i-more-v"></span></button>
+    </div>
+    <div class="confirm" id="confirm" role="alertdialog" hidden>
+      <p id="confirm-text"></p>
+      <div class="confirm-row"><button class="btn outline" id="confirm-no">Cancel</button><button class="btn danger" id="confirm-yes">Delete</button></div>
+    </div>
+    <p class="archived-note" id="archived-note" hidden></p>
+    <div class="note-card" id="note-card" hidden>
+      <span class="k">Your note</span>
+      <p id="note-text"></p>
+      <p class="fine"><span class="icon i-target" aria-hidden="true" style="width:14px;height:14px"></span><span id="note-target"></span></p>
+      <div class="row"><button class="link" id="show-on-page">Show on page</button><span class="grow"></span><button class="btn" id="send-note" hidden><span class="icon i-arrow" aria-hidden="true" style="width:15px;height:15px"></span>Send to Claude</button></div>
+    </div>
+    <ol class="msgs" id="msgs"></ol>
+    <div class="job" id="job-actions"></div>
+  </div>
+
+  <form class="composer" id="composer">
+    <div class="composer-row">
+      <textarea id="ask" rows="1" placeholder="Ask about this page…" aria-label="Ask Claude"></textarea>
+      <button class="btn round" type="submit" id="ask-go" aria-label="Send"><span class="icon i-arrow"></span></button>
+    </div>
+    <p class="composer-hint" id="composer-hint">Goes to Claude · Enter sends, Shift+Enter for a line</p>
+  </form>
+</section>
+
+<template id="t-server">
+  <li class="row-item server">
+    <span class="row-main">
+      <span class="n page"><span class="icon i-sparkle"></span></span>
+      <span class="row-text"><span class="row-title"></span><span class="row-last"></span></span>
+      <span class="row-side"><button class="btn sm-btn"></button></span>
+    </span>
+  </li>
+</template>
+
+<template id="t-row">
+  <li class="row-item">
+    <input type="checkbox" class="pick" aria-label="Select this note">
+    <button class="row-main">
+      <span class="n"></span>
+      <span class="row-text"><span class="row-title"></span><span class="row-last"></span></span>
+      <span class="row-side"><span class="badge status"></span><span class="unread" hidden></span></span>
+    </button>
+  </li>
+</template>
+
+<template id="t-form">
+  <form class="qs">
+    <span class="qs-k">Needs your OK</span>
+    <p class="qs-text"></p>
+    <div class="qs-opts"></div>
+    <div class="qs-foot"><span class="qs-status"></span><button type="submit" class="btn" disabled>Do it</button></div>
+  </form>
+</template>
+
+<script src="../lib/done.js"></script>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

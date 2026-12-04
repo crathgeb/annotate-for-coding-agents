@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+*.tmp
+coverage/
+# Working notes and design mocks: kept locally, not part of the published repo
+plans/
+docs/design/
