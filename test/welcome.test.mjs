@@ -2,7 +2,7 @@
 // opens and a vibe-annotate server starts, and its Go button takes you to the site's tab. Skipped when
 // playwright-core or a Chromium isn't available (it's an optional dependency).
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readdirSync } from 'node:fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -103,7 +103,11 @@ describe('welcome tab', { skip: SKIP }, () => {
     );
     welcome.on('pageerror', (e) => console.log('welcome error:', e.message));
     await welcome.waitForLoadState();
-    assert.equal(await welcome.textContent('.wl-brand small'), '0.1.0', "the brand line shows the manifest's version");
+    assert.equal(
+      await welcome.textContent('.wl-brand small'),
+      JSON.parse(readFileSync(join(ROOT, 'extension', 'manifest.json'), 'utf8')).version,
+      "the brand line shows the manifest's version",
+    );
     assert.equal(await welcome.textContent('.wl-foot'), 'Works on localhost sites. Your notes stay on this machine.');
   });
 
