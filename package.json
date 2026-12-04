@@ -1,6 +1,6 @@
 {
   "name": "vibe-annotate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "description": "Annotate a live website in Chrome and hand the notes to a Claude Code session: chat about the page, fix it now, fix it in a worktree, or file it in your tracker.",
   "license": "MIT",

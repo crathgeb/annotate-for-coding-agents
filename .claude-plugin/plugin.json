@@ -1,7 +1,7 @@
 {
   "name": "vibe-annotate",
   "displayName": "vibe-annotate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "The companion to the vibe-annotate Chrome extension. Draw on the site you're developing, chat about the page, and send notes to this session to fix now, fix in a worktree, or file in your tracker.",
   "author": {
     "name": "Chris Rathgeb",
