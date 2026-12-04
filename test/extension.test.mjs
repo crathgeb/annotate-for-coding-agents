@@ -110,12 +110,28 @@ describe('extension', { skip: SKIP }, () => {
       [origin, msg],
     );
 
+  /** Show the tools on the tab at this URL, as the pencil or Alt+A does: they start hidden. */
+  const showTools = (u) =>
+    sw.evaluate(
+      async ([u, m]) => {
+        const t = (await chrome.tabs.query({})).find((x) => x.url?.startsWith(u));
+        return chrome.tabs.sendMessage(t.id, m);
+      },
+      [u, { kind: 'show' }],
+    );
+
   let page;
 
   it('puts the toolbar on a localhost site and draws a box with a note, before pairing', async () => {
     page = await ctx.newPage();
     await page.goto(`${origin}/`);
     await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal((await fromTab({ kind: 'get-page' })).visible, false, 'nothing shows on the page until asked for');
+    await page.keyboard.press('b');
+    assert.equal((await fromTab({ kind: 'get-page' })).tool, null, 'the tool keys do nothing while the tools are hidden');
+    await showTools(origin);
+    assert.equal((await fromTab({ kind: 'get-page' })).visible, true);
     const btn = await page.locator('.cta').boundingBox();
     await page.keyboard.press('b');
     await page.mouse.move(btn.x - 6, btn.y - 6);
@@ -462,7 +478,7 @@ describe('extension', { skip: SKIP }, () => {
     assert.equal(await this_panel.locator('#msgs .done-card.answered').count(), 1);
   });
 
-  it('hides and shows the annotation tools with the pencil, and keeps them hidden on new pages when set to', async () => {
+  it('hides and shows the annotation tools with the pencil, remembers it in the tab, and shows them on every page when set to', async () => {
     await this_panel.bringToFront();
     if (await this_panel.isVisible('#back')) await this_panel.click('#back');
     await this_panel.waitForFunction(() => document.querySelector('#tools-btn').getAttribute('aria-pressed') === 'true');
@@ -478,22 +494,26 @@ describe('extension', { skip: SKIP }, () => {
     await fromTab({ kind: 'toggle' });
     await this_panel.waitForFunction(() => document.querySelector('#tools-btn').getAttribute('aria-pressed') === 'true');
 
-    // Settings: the tools stay hidden on a page that opens; the connected server is listed.
+    // The tab remembers: shown stays shown through a reload, hidden stays hidden.
+    const reloaded = async () => {
+      await page.reload();
+      await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
+      await new Promise((r) => setTimeout(r, 300));
+      return (await fromTab({ kind: 'get-page' })).visible;
+    };
+    assert.equal(await reloaded(), true, 'still shown after a reload in this tab');
+    await fromTab({ kind: 'toggle' });
+    assert.equal(await reloaded(), false, 'still hidden after a reload in this tab');
+
+    // Settings: off by default; on, the tools show on every page that opens. The connected server is listed.
     await this_panel.click('#settings-btn');
     await this_panel.waitForSelector('#v-settings:not([hidden])');
     await this_panel.waitForFunction(() => /My site[\s\S]*Disconnect/.test(document.querySelector('#set-servers').textContent));
-    assert.equal(await this_panel.isChecked('#set-tools-on-load'), true);
+    assert.equal(await this_panel.isChecked('#set-tools-on-load'), false, 'off by default');
     assert.match(await this_panel.textContent('#set-about'), /vibe-annotate \d+\.\d+\.\d+ · protocol 1/);
-    await this_panel.uncheck('#set-tools-on-load');
-    await page.reload();
-    await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
-    await new Promise((r) => setTimeout(r, 300));
-    assert.equal((await fromTab({ kind: 'get-page' })).visible, false, 'hidden when the page opens');
     await this_panel.check('#set-tools-on-load');
-    await page.reload();
-    await page.waitForSelector('vibe-annotate-root', { state: 'attached' });
-    await new Promise((r) => setTimeout(r, 300));
-    assert.equal((await fromTab({ kind: 'get-page' })).visible, true);
+    assert.equal(await reloaded(), true, 'shown when the page opens');
+    await this_panel.uncheck('#set-tools-on-load');
     await this_panel.click('#settings-back');
     await this_panel.waitForSelector('#v-ready:not([hidden])');
   });
@@ -678,6 +698,9 @@ describe('extension', { skip: SKIP }, () => {
     fresh = await ctx.newPage();
     await fresh.goto(FRESH());
     await fresh.waitForSelector('vibe-annotate-root', { state: 'attached' });
+    await new Promise((r) => setTimeout(r, 300));
+    assert.equal((await fromFresh({ kind: 'get-page' })).tip, null, 'no tip while the tools are hidden');
+    await showTools(FRESH());
     const tip = await until(async () => (await fromFresh({ kind: 'get-page' }))?.tip, 'the tip');
     // Beside the toolbar (on the right of the page), never over the middle of it.
     assert.ok(tip.x > (await fresh.evaluate(() => innerWidth)) / 2, `beside the toolbar: x=${tip.x}`);
@@ -781,6 +804,7 @@ describe('extension', { skip: SKIP }, () => {
     await boxPage.goto(BOX());
     await boxPage.waitForSelector('vibe-annotate-root', { state: 'attached' });
     await new Promise((r) => setTimeout(r, 300));
+    await showTools(BOX());
     await boxPage.keyboard.press('p');
     assert.equal((await fromBox({ kind: 'get-page' })).tool, 'pin');
     await boxPage.mouse.click(300, 220);

@@ -41,7 +41,7 @@
 
   let notes = []; // the page's notes, as the protocol defines them
   let tool = null; // null: browse the page; otherwise the drawing tool
-  let visible = true;
+  let visible = false; // hidden until asked for: the pencil, Alt+A, the setting, or shown before in this tab
   let selected = null; // the highlighted note: its box is open, or the panel is showing its conversation
   let editing = null; // the note whose box is open, the only one typing can change
   let mode = 'note'; // the open box: 'note' (its words, not sent yet) or 'chat' (its conversation, and a reply)
@@ -1479,13 +1479,21 @@
     if (globalThis.__vibeAnnotate === self) delete globalThis.__vibeAnnotate;
   }
 
-  // Settings › "Show them when a page opens": off keeps the tools hidden until Alt+A or the panel's pencil.
-  chrome.storage.local
-    .get('settings')
-    .then(({ settings }) => {
-      if (settings?.toolsOnLoad === false) hide();
-    })
-    .catch(() => {});
+  // The tools start hidden: nothing shows on a page until you ask for it. They show when a page opens
+  // only if Settings › "Show them when a page opens" is on, or you had them showing in this tab (they
+  // stay through reloads and navigation there, until you hide them).
+  Promise.all([
+    chrome.storage.local.get('settings').then(
+      ({ settings }) => settings?.toolsOnLoad === true,
+      () => false,
+    ),
+    chrome.runtime.sendMessage({ kind: 'tools-wanted' }).then(
+      (r) => !!r?.visible,
+      () => false,
+    ),
+  ]).then(([onLoad, inTab]) => {
+    if ((onLoad || inTab) && !visible && alive()) show();
+  });
 
   chrome.storage.local
     .get('bar')

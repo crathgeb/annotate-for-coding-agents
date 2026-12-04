@@ -76,6 +76,14 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     handleApi(msg, sender).then(reply);
     return true;
   }
+  if (msg?.kind === 'tools-visible' && contentScript) {
+    rememberTools(sender.tab.id, !!msg.visible);
+    return false;
+  }
+  if (msg?.kind === 'tools-wanted' && contentScript) {
+    toolsTabs().then((tabs) => reply({ visible: !!tabs[sender.tab.id] }));
+    return true;
+  }
   if (msg?.kind === 'send-note-direct' && contentScript) {
     sendNoteDirect(msg, sender);
     return false;
@@ -97,6 +105,21 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   }
   return false;
 });
+
+// ---------- the tools, per tab ----------
+
+// The tabs where the tools show, so they come back after a reload or a navigation in that tab. Session
+// storage: it ends with the browser, and the tools start hidden everywhere again.
+const TOOLS_TABS = 'toolsTabs';
+const toolsTabs = async () => (await chrome.storage.session.get(TOOLS_TABS).catch(() => ({})))[TOOLS_TABS] || {};
+async function rememberTools(tabId, visible) {
+  const tabs = await toolsTabs();
+  if (!!tabs[tabId] === visible) return;
+  if (visible) tabs[tabId] = true;
+  else delete tabs[tabId];
+  await chrome.storage.session.set({ [TOOLS_TABS]: tabs }).catch(() => {});
+}
+chrome.tabs.onRemoved.addListener((tabId) => rememberTools(tabId, false));
 
 /** A content script's API call, for the server that owns its tab's origin. */
 async function handleApi(msg, sender) {

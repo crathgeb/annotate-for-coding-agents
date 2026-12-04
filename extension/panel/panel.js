@@ -1320,13 +1320,13 @@ $('#settings-btn').addEventListener('click', () => openSettings());
 
 // ---------- settings ----------
 
-const loadSettings = async () => ({ toolsOnLoad: true, askBeforeDelete: true, ...((await chrome.storage.local.get('settings')).settings || {}) });
+const loadSettings = async () => ({ toolsOnLoad: false, askBeforeDelete: true, ...((await chrome.storage.local.get('settings')).settings || {}) });
 const saveSettings = async (patch) => chrome.storage.local.set({ settings: { ...(await loadSettings()), ...patch } });
 
 async function openSettings() {
   showView('settings');
   const settings = await loadSettings();
-  $('#set-tools-on-load').checked = settings.toolsOnLoad !== false;
+  $('#set-tools-on-load').checked = settings.toolsOnLoad === true;
   $('#set-ask-delete').checked = settings.askBeforeDelete !== false;
 
   const cmd = (await chrome.commands.getAll().catch(() => [])).find((c) => c.name === 'toggle-overlay');
