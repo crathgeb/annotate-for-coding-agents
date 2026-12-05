@@ -105,12 +105,12 @@ const smallTile = () => `<!DOCTYPE html><html><head><meta charset="utf-8"><style
 </style></head><body><div class="wrap">${brand(27)}<p class="tag">Draw on your site.<br><span class="ink">Approve the fix.</span></p></div></body></html>`;
 
 const marquee = (w, h, scale, left, top) => `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}${BRAND_CSS}
-.copy { position: absolute; left: 80px; top: 0; bottom: 0; width: 520px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+.copy { position: absolute; left: 80px; top: 0; bottom: 0; width: 460px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
 .tag { font-size: 40px; font-weight: 750; letter-spacing: -.03em; line-height: 1.08; }
 .sub { font-size: 19px; color: #a9b3c7; line-height: 1.45; }
 </style></head><body>
 ${cropWin(left, top, scale)}
-<div class="copy">${brand(30)}<p class="tag">Draw on your site.<br><span class="ink">Approve the fix.</span></p><p class="sub">A Chrome extension for Claude Code. Free and open source.</p></div>
+<div class="copy">${brand(30)}<p class="tag">Draw on your site.<br><span class="ink">Approve the fix.</span></p><p class="sub">A Chrome extension for Claude Code.<br>Free and open source.</p></div>
 </body></html>`;
 
 const { chromium } = await import('playwright-core');
@@ -131,4 +131,5 @@ await render('screenshot-5-local', diagramHtml(), 1280, 800);
 await render('small-tile', smallTile(), 440, 280);
 await render('marquee', marquee(1400, 560, 0.68, 650, 70), 1400, 560);
 await render('social-preview', marquee(1280, 640, 0.66, 590, 110), 1280, 640);
+await render('youtube-thumbnail', marquee(1280, 720, 0.72, 580, 130), 1280, 720);
 await browser.close();

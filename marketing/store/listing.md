@@ -15,7 +15,7 @@ What to paste into the developer dashboard. Every image and video is made by `no
 | Screenshots (1280×800, in this order) | `marketing/creatives/store/screenshot-1-draw.png` … `screenshot-5-local.png` |
 | Small promo tile (440×280) | `marketing/creatives/store/small-tile.png` |
 | Marquee promo tile (1400×560) | `marketing/creatives/store/marquee.png` |
-| Promo video | Upload `marketing/creatives/video/demo-1080p.mp4` to YouTube (unlisted is fine) and paste its URL |
+| Promo video | `https://youtu.be/Xyj8K84mYkM` (on Chris Builds; from `marketing/creatives/video/demo-1080p.mp4`) |
 | Official URL / Homepage | `https://crathgeb.github.io/annotate-for-coding-agents/` |
 | Support URL | `https://github.com/crathgeb/annotate-for-coding-agents/issues` |
 
