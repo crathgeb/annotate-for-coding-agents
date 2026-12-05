@@ -51,7 +51,7 @@ The extension never talks to Claude directly. Both talk to the local server, whi
 
 Needs Chrome 116 or newer, [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), Node 20 or newer and git.
 
-1. **Install the extension** and pin it. Until it's on the Chrome Web Store: open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and pick this repo's `extension/` folder. A welcome tab opens and ticks off the next steps as you do them.
+1. **Install the extension** and pin it. Until it's on the Chrome Web Store: open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and pick this repo's `extension/` folder. A welcome tab opens and ticks off the next steps as you do them. The plugin trusts the unpacked build only when you name it, so also add `export ANNOTATE_EXTENSION_IDS=ildbejnmicheddhpehjkiabgcjnnfble` to your shell profile and restart Claude Code.
 2. **Install the Claude Code plugin**, once per machine:
    ```
    /plugin marketplace add crathgeb/annotate-for-coding-agents
@@ -94,7 +94,7 @@ npm run lint                           # ESLint
 npm run format                         # Prettier (npm run format:check in CI)
 ```
 
-To try a change to the extension, press the reload button on its card in `chrome://extensions`; pages it was on get fresh tools by themselves. After changing the server (`lib/`, `scripts/`), restart it: the panel says when a server is running older code.
+To work on the extension, load `extension/` unpacked and set `ANNOTATE_EXTENSION_IDS=ildbejnmicheddhpehjkiabgcjnnfble` (the unpacked build's id; anyone can build it, so the server only accepts it when you name it). To try a change, press the reload button on its card in `chrome://extensions`; pages it was on get fresh tools by themselves. After changing the server (`lib/`, `scripts/`), restart it: the panel says when a server is running older code.
 
 ## Security
 

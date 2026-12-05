@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import { get } from 'node:http';
 import { after, before, describe, it } from 'node:test';
+import { allowedExtensionIds, DEV_EXTENSION_ID, STORE_EXTENSION_IDS } from '../lib/pairing.mjs';
 import { connectExtension, connectToken, EXT_ORIGIN, local, OTHER_ORIGIN, req, served } from './helpers.mjs';
 
 describe('security', () => {
@@ -105,12 +106,21 @@ describe('security', () => {
 
   it('accepts another build named in ANNOTATE_EXTENSION_IDS', async () => {
     assert.equal((await req(s.port, 'POST', '/api/connect', { headers: { origin: OTHER_ORIGIN }, body: {} })).status, 403);
-    process.env.ANNOTATE_EXTENSION_IDS = 'ponmlkjihgfedcbaponmlkjihgfedcba';
+    const before = process.env.ANNOTATE_EXTENSION_IDS;
+    process.env.ANNOTATE_EXTENSION_IDS = `${before},ponmlkjihgfedcbaponmlkjihgfedcba`;
     try {
       // Recognised, so it may ask; outside the window after setup, it waits for approval like any Connect.
       assert.equal((await req(s.port, 'POST', '/api/connect', { headers: { origin: OTHER_ORIGIN }, body: {} })).status, 202);
     } finally {
-      delete process.env.ANNOTATE_EXTENSION_IDS;
+      process.env.ANNOTATE_EXTENSION_IDS = before;
     }
+  });
+
+  it('accepts the store build, and the unpacked one only when ANNOTATE_EXTENSION_IDS names it', () => {
+    assert.ok(STORE_EXTENSION_IDS.length, 'the store id is set');
+    const plain = allowedExtensionIds({});
+    for (const id of STORE_EXTENSION_IDS) assert.ok(plain.includes(id));
+    assert.ok(!plain.includes(DEV_EXTENSION_ID), 'anyone can build the unpacked id, so it is not trusted by default');
+    assert.ok(allowedExtensionIds({ ANNOTATE_EXTENSION_IDS: DEV_EXTENSION_ID }).includes(DEV_EXTENSION_ID));
   });
 });

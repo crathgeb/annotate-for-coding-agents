@@ -191,7 +191,7 @@ footer .right { margin-left: auto; display: flex; gap: 20px; }
     <h2>Set up once per machine.</h2>
     <p class="sub">You need Chrome 116 or newer, <a href="https://docs.claude.com/en/docs/claude-code/overview">Claude Code</a>, Node 20 or newer and git. Once the extension is installed, a welcome tab ticks off the setup steps as you do them.</p>
     <div class="steps">
-      <div class="step"><b class="n">1</b><div><h3>Install the extension and pin it</h3><p>Until it's on the Chrome Web Store: download the repo, open <code>chrome://extensions</code>, turn on Developer mode, press Load unpacked and pick its <code>extension/</code> folder.</p></div></div>
+      <div class="step"><b class="n">1</b><div><h3>Install the extension and pin it</h3><p>Until it's on the Chrome Web Store: download the repo, open <code>chrome://extensions</code>, turn on Developer mode, press Load unpacked and pick its <code>extension/</code> folder. Then add <code>export ANNOTATE_EXTENSION_IDS=ildbejnmicheddhpehjkiabgcjnnfble</code> to your shell profile, so the plugin trusts the unpacked build.</p></div></div>
       <div class="step"><b class="n">2</b><div><h3>Add the Claude Code plugin</h3><p>In Claude Code:</p>
 <pre><span class="p">&gt; </span>/plugin marketplace add crathgeb/annotate-for-coding-agents
 <span class="p">&gt; </span>/plugin install annotate-for-coding-agents@annotate-for-coding-agents</pre></div></div>

@@ -19,6 +19,10 @@ export const OTHER_ORIGIN = 'chrome-extension://ponmlkjihgfedcbaponmlkjihgfedcba
 export const EXT_ORIGIN = `chrome-extension://${EXT_ID}`;
 export const SITE = 'http://localhost:3000';
 
+// The tests drive the unpacked build. Once the store's ids are set, the server accepts it only when
+// $ANNOTATE_EXTENSION_IDS names it, as a developer working on the extension would set it.
+process.env.ANNOTATE_EXTENSION_IDS = EXT_ID;
+
 /** A fresh home and a git repo with one commit. Sets process.env.ANNOTATE_HOME. */
 export function sandbox() {
   const base = mkdtempSync(join(tmpdir(), 'annotate-test-'));
