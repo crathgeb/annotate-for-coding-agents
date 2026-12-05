@@ -1,7 +1,7 @@
 {
   "name": "annotate-for-coding-agents",
   "displayName": "Annotate for Coding Agents",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The companion to the Annotate for Coding Agents Chrome extension. Draw on the site you're developing, chat about the page, and send notes to this session to fix now, fix in a worktree, or file in your tracker.",
   "author": {
     "name": "Chris Rathgeb",
