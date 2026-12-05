@@ -1,0 +1,26 @@
+Draw on the site you're building and talk it over with Claude Code. Box a button, circle a gap or point an arrow, then ask about it or say what you'd like changed. Nothing in your code changes until you approve it.
+
+Mark up the page
+• Pins, boxes, circles, arrows, a pen and sticky notes, attached to the elements under them.
+• Each note sends the element and your words, plus a screenshot of the visible page when Chrome allows one, so you don't have to describe where things are.
+
+Talk it over
+• Every note is its own conversation, in the side panel or right on the page. Ask why a margin looks off or which file a component lives in, and get an answer from your repo.
+• Chat is read-only: it can read your code, but it can't change anything.
+
+Approve, then it happens
+• When you want something done, Claude proposes it and waits for your OK: fix it now, fix it in a git worktree you can preview and merge, file a GitHub issue (with the GitHub CLI), file a ticket in your tracker (if your session is connected to it), or save it for later.
+• When a fix is done: refresh to see it, commit and open a pull request (with the GitHub CLI), or undo it.
+
+Local and open source
+• The extension talks only to a small server the companion plugin runs on your own computer, at 127.0.0.1. No accounts, no analytics, nothing sent to us.
+• It asks for access to localhost only. You add a staging site when you choose to, and screenshots on every page without a click are an opt-in setting that asks for access to all sites.
+• Free and MIT licensed: github.com/crathgeb/annotate-for-coding-agents
+
+Setup, once per machine
+1. Pin the extension; a welcome tab walks you through the rest.
+2. In Claude Code, run /plugin marketplace add crathgeb/annotate-for-coding-agents, then /plugin install annotate-for-coding-agents@annotate-for-coding-agents
+3. Start your dev site the way you always do.
+4. In your site's repo, ask Claude Code to "set up Annotate for Coding Agents", then press Connect in the side panel.
+
+An independent open-source project, not made by or affiliated with Anthropic.

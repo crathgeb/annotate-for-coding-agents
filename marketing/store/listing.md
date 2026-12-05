@@ -8,7 +8,7 @@ What to paste into the developer dashboard. The title and summary come from `ext
 |---|---|
 | Title (from the manifest, 70/75) | Annotate for Coding Agents – Draw on your site, chat and approve fixes |
 | Summary (from the manifest, 131/132) | Mark up your localhost site and talk it over with Claude Code. Approve each fix, undo it, or send it to a worktree or GitHub issue. |
-| Description | _Written in the keywords and copy phase._ |
+| Description | Paste [`description.txt`](description.txt) as it is (plain text; the store keeps line breaks and ignores Markdown). Phrases and where they go: [`keywords.md`](keywords.md). |
 | Category | Developer Tools |
 | Language | English |
 | Icon | `extension/icons/icon128.png` |
