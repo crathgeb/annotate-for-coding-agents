@@ -1,0 +1,5 @@
+# GitHub Pages: the landing page (index.html) and the privacy policy (privacy.md → /privacy).
+title: Annotate for Coding Agents
+description: A Chrome extension for Claude Code. Draw on the localhost site you're building, talk it over, and approve each fix before it happens.
+theme: jekyll-theme-primer
+exclude: [design, protocol.md]

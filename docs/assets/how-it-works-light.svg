@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d">
+  <title id="t">How Annotate for Coding Agents fits together</title>
+  <desc id="d">The Chrome extension sends your notes to a local server on 127.0.0.1, which wakes your Claude Code session. Chat only reads your code; a job changes your repo only after you approve it.</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <linearGradient id="inkv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1f2328" flood-opacity=".08"/></filter>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .h { font-size: 17px; font-weight: 650; fill: #1f2328; }
+      .s { font-size: 12.5px; fill: #59636e; }
+      .t { font-size: 12px; fill: #59636e; }
+      .b { font-size: 13px; font-weight: 600; fill: #1f2328; }
+      .a { font-size: 11.5px; font-weight: 500; fill: #59636e; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; fill: #1f2328; }
+      .n { font-size: 10px; font-weight: 700; fill: #fff; }
+      .z { font-size: 11px; font-weight: 600; letter-spacing: .08em; fill: #8b5cf6; }
+    </style>
+  </defs>
+  <rect width="960" height="400" rx="24" fill="#ffffff"/>
+  <rect x="356" y="26" width="580" height="350" rx="20" fill="#f3f0ff" stroke="#c9bcff" stroke-dasharray="6 6"/>
+  <text x="378" y="54" class="z">RUNS ON YOUR MACHINE · NO ACCOUNT</text>
+  <g filter="url(#sh)"><rect x="24" y="70" width="252" height="262" rx="14" fill="#f6f8fa" stroke="#d0d7de"/></g>
+  <text x="44" y="102" class="h">Chrome</text>
+  <text x="44" y="122" class="s">your dev site, as you browse it</text>
+  <g transform="translate(44 142)">
+    <rect width="212" height="166" rx="9" fill="#ffffff" stroke="#d0d7de"/>
+    <path d="M0 9a9 9 0 0 1 9-9h194a9 9 0 0 1 9 9v13H0z" fill="#ffffff"/>
+    <line x1="0" y1="22" x2="212" y2="22" stroke="#d0d7de"/>
+    <circle cx="12" cy="11" r="3.2" fill="#8c959f"/><circle cx="23" cy="11" r="3.2" fill="#8c959f"/><circle cx="34" cy="11" r="3.2" fill="#8c959f"/>
+    <rect x="48" y="6" width="96" height="10" rx="5" fill="#d8dee4"/>
+    <rect x="12" y="36" width="96" height="9" rx="4.5" fill="#d8dee4"/>
+    <rect x="12" y="52" width="116" height="6" rx="3" fill="#d8dee4"/>
+    <rect x="12" y="64" width="112" height="6" rx="3" fill="#d8dee4"/>
+    <rect x="12" y="88" width="62" height="20" rx="6" fill="#4c6ef5" opacity=".85"/>
+    <rect x="6" y="82" width="74" height="32" rx="7" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <circle cx="80" cy="82" r="9" fill="#8b5cf6"/><text x="80" y="86" class="n" text-anchor="middle">1</text>
+    <rect x="12" y="128" width="116" height="6" rx="3" fill="#d8dee4"/>
+    <rect x="12" y="140" width="96" height="6" rx="3" fill="#d8dee4"/>
+    <line x1="140" y1="22" x2="140" y2="166" stroke="#d0d7de"/>
+    <rect x="148" y="32" width="56" height="34" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+    <rect x="154" y="40" width="40" height="5" rx="2.5" fill="#59636e" opacity=".6"/>
+    <rect x="154" y="51" width="30" height="5" rx="2.5" fill="#8c959f" opacity=".6"/>
+    <rect x="148" y="74" width="56" height="46" rx="6" fill="#f6f8fa" stroke="#8b5cf6"/>
+    <rect x="154" y="82" width="44" height="5" rx="2.5" fill="#59636e" opacity=".6"/>
+    <rect x="154" y="92" width="34" height="5" rx="2.5" fill="#8c959f" opacity=".6"/>
+    <rect x="154" y="103" width="30" height="11" rx="4" fill="#1a7f37"/>
+    <text x="176" y="152" class="t" text-anchor="middle">side panel</text>
+  </g>
+  <g filter="url(#sh)"><rect x="380" y="92" width="208" height="196" rx="14" fill="#f6f8fa" stroke="#d0d7de"/></g>
+  <text x="400" y="124" class="h">Local server</text>
+  <text x="400" y="144" class="s">started by the plugin</text>
+  <g transform="translate(400 166)">
+    <rect width="168" height="28" rx="7" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="12" y="19" class="m">127.0.0.1</text>
+    <text x="0" y="56" class="t">notes and screenshots on disk</text>
+    <text x="0" y="78" class="t">a queue of jobs you approved</text>
+    <text x="0" y="100" class="t">only your extension gets in</text>
+  </g>
+  <g filter="url(#sh)"><rect x="660" y="92" width="252" height="196" rx="14" fill="#f6f8fa" stroke="#d0d7de"/></g>
+  <text x="680" y="124" class="h">Claude Code</text>
+  <text x="680" y="144" class="s">your session, in your repo</text>
+  <g transform="translate(680 166)">
+    <rect width="212" height="44" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="12" y="19" class="b">Chat</text><text x="12" y="35" class="t">reads your code, edits nothing</text>
+    <rect y="54" width="212" height="44" rx="8" fill="#ffffff" stroke="#8b5cf6"/>
+    <text x="12" y="73" class="b">Jobs</text><text x="12" y="89" class="t">a subagent, once you approve</text>
+  </g>
+  <g transform="translate(380 312)">
+    <rect width="532" height="44" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <path d="M18 15h13l4 4h11v13H18z" fill="none" stroke="#59636e" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="58" y="27" class="b">Your repo</text>
+    <text x="514" y="27" class="t" text-anchor="end">fix now · worktree · pull request · GitHub issue</text>
+  </g>
+  <line x1="786" y1="288" x2="786" y2="303" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M786 312 l-6 -10 h12 z" fill="#8b5cf6"/>
+  <line x1="276" y1="168" x2="372" y2="168" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M380 168 l-10 -6 v12 z" fill="#8b5cf6"/>
+  <text x="328.0" y="158" class="a" text-anchor="middle">notes</text>
+  <line x1="380" y1="222" x2="284" y2="222" stroke="#4c6ef5" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M276 222 l10 -6 v12 z" fill="#4c6ef5"/>
+  <text x="328.0" y="212" class="a" text-anchor="middle">answers</text>
+  <line x1="588" y1="168" x2="652" y2="168" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M660 168 l-10 -6 v12 z" fill="#8b5cf6"/>
+  <text x="624.0" y="158" class="a" text-anchor="middle">wakes it</text>
+  <line x1="660" y1="222" x2="596" y2="222" stroke="#4c6ef5" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M588 222 l10 -6 v12 z" fill="#4c6ef5"/>
+  <text x="624.0" y="212" class="a" text-anchor="middle">replies</text>
+</svg>

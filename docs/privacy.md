@@ -2,7 +2,7 @@
 
 _Annotate for Coding Agents: the Chrome extension and its Claude Code plugin. Last updated 4 December 2026._
 
-Annotate for Coding Agents is free, open-source software ([MIT](../LICENSE)). It has no servers of its own, no accounts, no analytics and no tracking. The extension talks to one place only: a server that runs on your own computer, at `127.0.0.1`.
+Annotate for Coding Agents is free, open-source software ([MIT](https://github.com/crathgeb/annotate-for-coding-agents/blob/main/LICENSE)). It has no servers of its own, no accounts, no analytics and no tracking. The extension talks to one place only: a server that runs on your own computer, at `127.0.0.1`.
 
 ## What the extension handles
 
@@ -10,7 +10,7 @@ When you mark up a page of the site you're developing, the extension handles:
 
 - **Your notes and drawings**: the text you type, the shapes you draw, and the page elements they're attached to (their position, a selector and a little of their text).
 - **The page's address**, so notes stay with the page they belong to.
-- **Screenshots of the visible page**, taken only when you send a message from the side panel, and only on a tab where you've clicked the extension or pressed its shortcut. A setting lets you allow them without the click; turning it on asks Chrome for access to every site.
+- **Screenshots of the visible page**, taken only when you send a note or message while the side panel is open (with a conversation's first message), and only on a tab where you've clicked the extension or pressed its shortcut. A setting lets you allow them without the click; turning it on asks Chrome for access to every site.
 - **Your settings**, and a token that lets it reconnect to your local server.
 
 ## Where it goes
@@ -33,4 +33,4 @@ Delete a note or conversation from the side panel. To remove everything, uninsta
 
 ## Contact
 
-Questions or concerns: [open an issue](https://github.com/crathgeb/annotate-for-coding-agents/issues). Security reports: see [SECURITY.md](../SECURITY.md).
+Questions or concerns: [open an issue](https://github.com/crathgeb/annotate-for-coding-agents/issues). Security reports: see [SECURITY.md](https://github.com/crathgeb/annotate-for-coding-agents/blob/main/SECURITY.md).

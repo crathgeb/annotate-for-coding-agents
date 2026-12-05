@@ -7,3 +7,8 @@ coverage/
 plans/
 docs/design/
 dist/
+
+# Creatives: regenerable working files (the outputs in store/ and video/ are kept)
+marketing/creatives/raw/
+marketing/creatives/recording/
+marketing/creatives/build/

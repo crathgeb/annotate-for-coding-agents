@@ -1,6 +1,6 @@
 # Chrome Web Store listing: Annotate for Coding Agents
 
-What to paste into the developer dashboard. The title and summary come from `extension/manifest.json` (`name`, `description`); `npm run package` checks their lengths and builds the zip.
+What to paste into the developer dashboard. Every image and video is made by `node marketing/creatives/make.mjs` from the real extension. The title and summary come from `extension/manifest.json` (`name`, `description`); `npm run package` checks their lengths and builds the zip.
 
 ## Store listing tab
 
@@ -8,11 +8,14 @@ What to paste into the developer dashboard. The title and summary come from `ext
 |---|---|
 | Title (from the manifest, 70/75) | Annotate for Coding Agents – Draw on your site, chat and approve fixes |
 | Summary (from the manifest, 131/132) | Mark up your localhost site and talk it over with Claude Code. Approve each fix, undo it, or send it to a worktree or GitHub issue. |
-| Description | _Written in the keywords and copy phase._ |
+| Description | Paste [`description.txt`](description.txt) as it is (plain text; the store keeps line breaks and ignores Markdown). Phrases and where they go: [`keywords.md`](keywords.md). |
 | Category | Developer Tools |
 | Language | English |
 | Icon | `extension/icons/icon128.png` |
-| Screenshots, promo tiles, video | _Made in the visual assets phase._ |
+| Screenshots (1280×800, in this order) | `marketing/creatives/store/screenshot-1-draw.png` … `screenshot-5-local.png` |
+| Small promo tile (440×280) | `marketing/creatives/store/small-tile.png` |
+| Marquee promo tile (1400×560) | `marketing/creatives/store/marquee.png` |
+| Promo video | Upload `marketing/creatives/video/demo-1080p.mp4` to YouTube (unlisted is fine) and paste its URL |
 | Official URL / Homepage | `https://crathgeb.github.io/annotate-for-coding-agents/` once GitHub Pages is on; the repo until then |
 | Support URL | `https://github.com/crathgeb/annotate-for-coding-agents/issues` |
 
