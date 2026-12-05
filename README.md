@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img alt="Chrome Web Store: coming soon" src="https://img.shields.io/badge/Chrome_Web_Store-coming_soon-4c8dff?logo=googlechrome&logoColor=white">
+  <a href="https://chromewebstore.google.com/detail/annotate-for-coding-agent/ghcckacgmhijphjboafeccphiefcnioe"><img alt="Available in the Chrome Web Store" src="https://img.shields.io/badge/Chrome_Web_Store-available-4c8dff?logo=googlechrome&logoColor=white"></a>
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-8b5cf6">
 </p>
 
@@ -51,7 +51,7 @@ The extension never talks to Claude directly. Both talk to the local server, whi
 
 Needs Chrome 116 or newer, [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), Node 20 or newer and git.
 
-1. **Install the extension** and pin it. Until it's on the Chrome Web Store: open `chrome://extensions`, turn on **Developer mode**, press **Load unpacked** and pick this repo's `extension/` folder. A welcome tab opens and ticks off the next steps as you do them. The plugin trusts the unpacked build only when you name it, so also add `export ANNOTATE_EXTENSION_IDS=ildbejnmicheddhpehjkiabgcjnnfble` to your shell profile and restart Claude Code.
+1. **Install the extension** and pin it. Add it from the [Chrome Web Store](https://chromewebstore.google.com/detail/annotate-for-coding-agent/ghcckacgmhijphjboafeccphiefcnioe). A welcome tab opens and ticks off the next steps as you do them.
 2. **Install the Claude Code plugin**, once per machine:
    ```
    /plugin marketplace add crathgeb/annotate-for-coding-agents
