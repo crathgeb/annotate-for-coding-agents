@@ -1,6 +1,6 @@
 # Chrome Web Store listing: Annotate for Coding Agents
 
-What to paste into the developer dashboard. The title and summary come from `extension/manifest.json` (`name`, `description`); `npm run package` checks their lengths and builds the zip.
+What to paste into the developer dashboard. Every image and video is made by `node marketing/creatives/make.mjs` from the real extension. The title and summary come from `extension/manifest.json` (`name`, `description`); `npm run package` checks their lengths and builds the zip.
 
 ## Store listing tab
 
@@ -12,7 +12,10 @@ What to paste into the developer dashboard. The title and summary come from `ext
 | Category | Developer Tools |
 | Language | English |
 | Icon | `extension/icons/icon128.png` |
-| Screenshots, promo tiles, video | _Made in the visual assets phase._ |
+| Screenshots (1280×800, in this order) | `marketing/creatives/store/screenshot-1-draw.png` … `screenshot-5-local.png` |
+| Small promo tile (440×280) | `marketing/creatives/store/small-tile.png` |
+| Marquee promo tile (1400×560) | `marketing/creatives/store/marquee.png` |
+| Promo video | Upload `marketing/creatives/video/demo-1080p.mp4` to YouTube (unlisted is fine) and paste its URL |
 | Official URL / Homepage | `https://crathgeb.github.io/annotate-for-coding-agents/` once GitHub Pages is on; the repo until then |
 | Support URL | `https://github.com/crathgeb/annotate-for-coding-agents/issues` |
 

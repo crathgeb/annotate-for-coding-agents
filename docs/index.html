@@ -8,8 +8,8 @@
 <link rel="icon" type="image/png" href="assets/logo-512.png">
 <meta property="og:title" content="Annotate for Coding Agents">
 <meta property="og:description" content="Draw on the site you're building, talk it over with Claude Code, and approve each fix before it happens.">
-<meta property="og:image" content="https://crathgeb.github.io/annotate-for-coding-agents/assets/logo-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://crathgeb.github.io/annotate-for-coding-agents/assets/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 :root {
   --bg: #0b0e14; --bg-2: #10141d; --card: #141a25; --line: #252d3b; --line-2: #313b4d;
@@ -55,6 +55,8 @@ h1 .ink { background: var(--ink); -webkit-background-clip: text; background-clip
 .btn.ghost:hover { border-color: #46526a; }
 .btn svg { width: 18px; height: 18px; }
 .note { margin-top: 14px; color: var(--faint); font-size: 14px; }
+.demo { margin: 56px auto 0; max-width: 1040px; border-radius: 18px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 100px rgba(0,0,0,.5), 0 0 0 6px rgba(91,108,246,.08); background: #0a0d15; }
+.demo video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 
 /* Sections */
 section { padding: 84px 0; border-top: 1px solid rgba(255,255,255,.05); }
@@ -133,7 +135,9 @@ footer .right { margin-left: auto; display: flex; gap: 20px; }
       </a>
     </div>
     <p class="note">Coming to the Chrome Web Store soon. Until then, load it unpacked from the repo (steps below).</p>
-    <!-- Phase 5: the 45-second video or the draw → ask → approve GIF goes here. -->
+    <div class="demo">
+      <video src="assets/demo.mp4" poster="assets/demo-poster.jpg" autoplay muted loop playsinline aria-label="Drawing a box on a hard-to-read button, asking Claude Code why, approving the fix, and the button changing"></video>
+    </div>
   </div>
 </div>
 

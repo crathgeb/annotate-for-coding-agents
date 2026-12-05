@@ -21,7 +21,9 @@
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-8b5cf6">
 </p>
 
-<!-- Phase 5 puts the draw → ask → approve GIF here. -->
+<p align="center">
+  <img src="docs/assets/demo.gif" width="100%" alt="Drawing a box on a hard-to-read button, asking Claude Code why, approving the fix, and the button changing">
+</p>
 
 Box a button, circle a gap or point an arrow at the page in Chrome, then ask about it or say what you'd like changed. Each note goes to your Claude Code session with the element and your words, plus a screenshot of the visible page when Chrome allows one, so you don't have to describe where things are.
 

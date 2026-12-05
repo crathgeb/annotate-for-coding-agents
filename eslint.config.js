@@ -27,7 +27,7 @@ export default [
   },
   {
     // These tests also hand functions to Playwright, which runs them in the browser.
-    files: ['test/extension.test.mjs', 'test/welcome.test.mjs'],
+    files: ['test/extension.test.mjs', 'test/welcome.test.mjs', 'marketing/**/*.mjs'],
     languageOptions: { globals: { ...globals.node, ...globals.browser, ...globals.webextensions } },
   },
 ];
