@@ -16,7 +16,7 @@ What to paste into the developer dashboard. Every image and video is made by `no
 | Small promo tile (440×280) | `marketing/creatives/store/small-tile.png` |
 | Marquee promo tile (1400×560) | `marketing/creatives/store/marquee.png` |
 | Promo video | Upload `marketing/creatives/video/demo-1080p.mp4` to YouTube (unlisted is fine) and paste its URL |
-| Official URL / Homepage | `https://crathgeb.github.io/annotate-for-coding-agents/` once GitHub Pages is on; the repo until then |
+| Official URL / Homepage | `https://crathgeb.github.io/annotate-for-coding-agents/` |
 | Support URL | `https://github.com/crathgeb/annotate-for-coding-agents/issues` |
 
 ## Privacy tab
@@ -49,7 +49,7 @@ What to paste into the developer dashboard. Every image and video is made by `no
 - I do not use or transfer user data for purposes that are unrelated to my item's single purpose.
 - I do not use or transfer user data to determine creditworthiness or for lending purposes.
 
-**Privacy policy URL:** `https://github.com/crathgeb/annotate-for-coding-agents/blob/main/docs/privacy.md` (move to the GitHub Pages copy once it's live).
+**Privacy policy URL:** `https://crathgeb.github.io/annotate-for-coding-agents/privacy`
 
 ## After the first upload
 
