@@ -236,9 +236,8 @@ async function copy(button, text) {
   button._t = setTimeout(() => (button.textContent = label), 1500);
 }
 
-$('copy-cmds').addEventListener('click', (e) =>
-  copy(e.currentTarget, '/plugin marketplace add crathgeb/annotate-for-coding-agents\n/plugin install annotate-for-coding-agents@annotate-for-coding-agents'),
-);
+$('copy-market').addEventListener('click', (e) => copy(e.currentTarget, '/plugin marketplace add crathgeb/annotate-for-coding-agents'));
+$('copy-install').addEventListener('click', (e) => copy(e.currentTarget, '/plugin install annotate-for-coding-agents@annotate-for-coding-agents'));
 $('copy-say').addEventListener('click', (e) => copy(e.currentTarget, 'set up Annotate for Coding Agents'));
 
 render();

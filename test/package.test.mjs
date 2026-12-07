@@ -7,6 +7,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 import { build, check } from '../scripts/package-extension.mjs';
+import { projectVersion, versionProblems } from '../scripts/version.mjs';
 
 /** Every file in a zip: name → contents, read through the local headers. */
 function unzip(buf) {
@@ -23,6 +24,14 @@ function unzip(buf) {
   }
   return out;
 }
+
+describe('the version', () => {
+  it('is the same for the plugin, the extension and the npm package', () => {
+    assert.deepEqual(versionProblems(), []);
+    const manifest = JSON.parse(readFileSync(new URL('../extension/manifest.json', import.meta.url), 'utf8'));
+    assert.equal(manifest.version, projectVersion());
+  });
+});
 
 describe('the store package', () => {
   it('zips every file of the extension, with the manifest minus its key', () => {

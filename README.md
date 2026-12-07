@@ -52,9 +52,11 @@ The extension never talks to Claude directly. Both talk to the local server, whi
 Needs Chrome 116 or newer, [Claude Code](https://docs.claude.com/en/docs/claude-code/overview), Node 20 or newer and git.
 
 1. **Install the extension** and pin it. Add it from the [Chrome Web Store](https://chromewebstore.google.com/detail/annotate-for-coding-agent/ghcckacgmhijphjboafeccphiefcnioe). A welcome tab opens and ticks off the next steps as you do them.
-2. **Install the Claude Code plugin**, once per machine:
+2. **Install the Claude Code plugin**, once per machine. Run these in Claude Code one at a time; pasted together they fail:
    ```
    /plugin marketplace add crathgeb/annotate-for-coding-agents
+   ```
+   ```
    /plugin install annotate-for-coding-agents@annotate-for-coding-agents
    ```
 3. **Start your dev site** the way you always do.

@@ -29,8 +29,11 @@
         <div class="wl-main">
           <div class="wl-t">Install the Claude Code plugin<span class="wl-once" id="once-2">once per machine</span><span class="st wait" id="st-2">Ticks with step 4</span></div>
           <div class="wl-body" id="body-2">
-            <p class="wl-d">The extension talks to Claude through a small plugin. Paste these into <b>Claude Code</b>:</p>
-            <div class="vp-code wl-cmds"><span id="cmds">/plugin marketplace add crathgeb/annotate-for-coding-agents<br>/plugin install annotate-for-coding-agents@annotate-for-coding-agents</span><button class="vp-copy" id="copy-cmds" type="button">Copy both</button></div>
+            <p class="wl-d">The extension talks to Claude through a small plugin. Run these in <b>Claude Code</b>, one at a time:</p>
+            <ol class="wl-cmds" id="cmds">
+              <li><span class="wl-cmd-k">Add the marketplace</span><div class="vp-code"><span>/plugin marketplace add crathgeb/annotate-for-coding-agents</span><button class="vp-copy" id="copy-market" type="button">Copy</button></div></li>
+              <li><span class="wl-cmd-k">Then install the plugin</span><div class="vp-code"><span>/plugin install annotate-for-coding-agents@annotate-for-coding-agents</span><button class="vp-copy" id="copy-install" type="button">Copy</button></div></li>
+            </ol>
           </div>
         </div>
       </div>

@@ -86,6 +86,12 @@ h2 { margin: 10px 0 14px; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.15
 .step > div { min-width: 0; }
 pre { margin: 12px 0 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: #0a0d13; font: 14px/1.6 var(--mono); color: #d2dcf0; }
 pre .p { color: #6e8cff; user-select: none; }
+.step p.cmd-k { margin-top: 14px; font-size: 14px; }
+.cmd { position: relative; }
+.cmd pre { margin-top: 6px; padding-right: 76px; }
+.cmd .copy { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); padding: 5px 11px; border: 1px solid var(--line-2); border-radius: 7px; background: #141a25; color: #b9c6ff; font: 600 13px var(--sans); cursor: pointer; }
+.cmd .copy:hover { background: #1b2231; }
+.cmd .copy:focus-visible { outline: 2px solid #6e8cff; outline-offset: 2px; }
 
 .faq { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
 .faq .card h3 { margin-top: 0; }
@@ -192,9 +198,11 @@ footer .right { margin-left: auto; display: flex; gap: 20px; }
     <p class="sub">You need Chrome 116 or newer, <a href="https://docs.claude.com/en/docs/claude-code/overview">Claude Code</a>, Node 20 or newer and git. Once the extension is installed, a welcome tab ticks off the setup steps as you do them.</p>
     <div class="steps">
       <div class="step"><b class="n">1</b><div><h3>Install the extension and pin it</h3><p>Add it from the <a href="https://chromewebstore.google.com/detail/annotate-for-coding-agent/ghcckacgmhijphjboafeccphiefcnioe">Chrome Web Store</a>, then pin it to your toolbar. A welcome tab opens and ticks off the next steps as you do them.</p></div></div>
-      <div class="step"><b class="n">2</b><div><h3>Add the Claude Code plugin</h3><p>In Claude Code:</p>
-<pre><span class="p">&gt; </span>/plugin marketplace add crathgeb/annotate-for-coding-agents
-<span class="p">&gt; </span>/plugin install annotate-for-coding-agents@annotate-for-coding-agents</pre></div></div>
+      <div class="step"><b class="n">2</b><div><h3>Add the Claude Code plugin</h3><p>Run these in Claude Code, one at a time:</p>
+<p class="cmd-k">1. Add the marketplace</p>
+<div class="cmd"><pre><span class="p">&gt; </span><span class="t">/plugin marketplace add crathgeb/annotate-for-coding-agents</span></pre><button class="copy" type="button">Copy</button></div>
+<p class="cmd-k">2. Then install the plugin</p>
+<div class="cmd"><pre><span class="p">&gt; </span><span class="t">/plugin install annotate-for-coding-agents@annotate-for-coding-agents</span></pre><button class="copy" type="button">Copy</button></div></div></div>
       <div class="step"><b class="n">3</b><div><h3>Start your dev site</h3><p>The way you always do: <code>npm run dev</code>, <code>rails s</code>, anything on localhost.</p></div></div>
       <div class="step"><b class="n">4</b><div><h3>Ask Claude Code to "set up Annotate for Coding Agents"</h3><p>In your site's repo, or run <code>/annotate setup</code>. It finds your dev server and starts listening. Then press Connect in the side panel, and press Alt+A (Option+A on a Mac) on your page to start drawing.</p></div></div>
     </div>
@@ -228,5 +236,20 @@ footer .right { margin-left: auto; display: flex; gap: 20px; }
   </div>
 </footer>
 
+<script>
+  // One Copy per command: Claude Code runs a pasted slash command only when it's alone.
+  document.querySelectorAll('.cmd .copy').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.parentElement.querySelector('.t').textContent);
+      } catch {
+        return;
+      }
+      b.textContent = 'Copied';
+      clearTimeout(b._t);
+      b._t = setTimeout(() => (b.textContent = 'Copy'), 1500);
+    }),
+  );
+</script>
 </body>
 </html>

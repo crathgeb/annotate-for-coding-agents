@@ -311,12 +311,32 @@ button {
   color: var(--faint);
 }
 .wl-cmds {
-  font-size: 12.5px;
-  line-height: 1.7;
-  align-items: flex-start;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  counter-reset: cmd;
 }
-.wl-cmds .vp-copy {
-  margin-top: 1px;
+.wl-cmds li {
+  counter-increment: cmd;
+}
+.wl-cmd-k {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.wl-cmd-k::before {
+  content: counter(cmd) '. ';
+  color: var(--text);
+  font-weight: 600;
+}
+.wl-cmds .vp-code {
+  font-size: 12.5px;
+}
+.wl-cmds .vp-code > span:first-child {
+  overflow-wrap: anywhere;
 }
 .wl-say {
   font-family: var(--font);
