@@ -2,7 +2,7 @@
 // Builds the Chrome Web Store upload: dist/annotate-for-coding-agents-<version>.zip from extension/.
 // Node built-ins only. It strips the manifest's `key` (it pins the unpacked build's id, and a first
 // upload that carries one is reported to be refused), then checks what the store checks before review:
-// the name and summary fit, every file the manifest names is in the zip, and no page loads remote code.
+// the versions match the plugin's, the name and summary fit, every file the manifest names is in the zip, and no page loads remote code.
 //
 //   node scripts/package-extension.mjs            build and print what went in
 //   node scripts/package-extension.mjs --check    only run the checks
@@ -10,6 +10,7 @@ import { readFileSync, readdirSync, statSync, mkdirSync, writeFileSync } from 'n
 import { join, relative, sep } from 'node:path';
 import { deflateRawSync } from 'node:zlib';
 import { fileURLToPath } from 'node:url';
+import { versionProblems } from './version.mjs';
 
 const ROOT = join(fileURLToPath(new URL('.', import.meta.url)), '..');
 const SRC = join(ROOT, 'extension');
@@ -110,6 +111,8 @@ export function build({ src = SRC, out = join(ROOT, 'dist'), checkOnly = false }
   const manifest = JSON.parse(readFileSync(join(src, 'manifest.json'), 'utf8'));
   delete manifest.key;
   const problems = check(manifest, names, (f) => readFileSync(join(src, f), 'utf8'));
+  // The extension ships with the plugin of the same version.
+  if (src === SRC) problems.push(...versionProblems());
   const entries = names.map((name) => ({
     name,
     data: name === 'manifest.json' ? Buffer.from(JSON.stringify(manifest, null, 2) + '\n') : readFileSync(join(src, name)),
