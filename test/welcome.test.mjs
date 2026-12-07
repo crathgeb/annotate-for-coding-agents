@@ -122,10 +122,12 @@ describe('welcome tab', { skip: SKIP }, () => {
     assert.ok(['now', 'done'].includes(await stepState(1)));
     if ((await stepState(1)) === 'done') assert.equal(await stepState(2), 'now');
     assert.equal(await welcome.textContent('#st-2'), 'Ticks with step 4');
-    assert.match(
-      await welcome.textContent('#cmds'),
-      /\/plugin marketplace add crathgeb\/annotate-for-coding-agents\s*\/plugin install annotate-for-coding-agents@annotate-for-coding-agents/,
-    );
+    // One command per line, each with its own Copy: pasted together, Claude Code fails.
+    assert.deepEqual(await welcome.locator('#cmds .vp-code > span').allTextContents(), [
+      '/plugin marketplace add crathgeb/annotate-for-coding-agents',
+      '/plugin install annotate-for-coding-agents@annotate-for-coding-agents',
+    ]);
+    assert.equal(await welcome.locator('#cmds .vp-copy').count(), 2);
     assert.notEqual(await stepState(4), 'done');
     assert.equal(await welcome.textContent('#st-4'), 'Looking for Claude…');
     assert.equal(await stepState(2), (await stepState(1)) === 'done' ? 'now' : 'later');

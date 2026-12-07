@@ -52,9 +52,11 @@
   <div class="setup" id="servers-none" hidden>
     <div class="step-card">
       <p class="step-k"><span class="n step-n">1</span>Install the plugin<span class="step-note">once per machine</span></p>
-      <p class="step-p">Paste these into Claude Code:</p>
-      <div class="code multi"><span class="code-text">/plugin marketplace add crathgeb/annotate-for-coding-agents
-/plugin install annotate-for-coding-agents@annotate-for-coding-agents</span><button class="link copy" data-copy="/plugin marketplace add crathgeb/annotate-for-coding-agents&#10;/plugin install annotate-for-coding-agents@annotate-for-coding-agents">Copy</button></div>
+      <p class="step-p">Run these in Claude Code, one at a time:</p>
+      <p class="step-p cmd-k">1. Add the marketplace</p>
+      <div class="code"><span class="code-text">/plugin marketplace add crathgeb/annotate-for-coding-agents</span><button class="link copy" data-copy="/plugin marketplace add crathgeb/annotate-for-coding-agents">Copy</button></div>
+      <p class="step-p cmd-k">2. Then install the plugin</p>
+      <div class="code"><span class="code-text">/plugin install annotate-for-coding-agents@annotate-for-coding-agents</span><button class="link copy" data-copy="/plugin install annotate-for-coding-agents@annotate-for-coding-agents">Copy</button></div>
     </div>
     <div class="step-card">
       <p class="step-k"><span class="n step-n">2</span>Then in your site's repo, say</p>

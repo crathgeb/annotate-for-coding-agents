@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Annotate for Coding Agents – Draw on your site, chat and approve fixes",
   "short_name": "Annotate for Coding Agents",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Mark up your localhost site and talk it over with Claude Code. Approve each fix, undo it, or send it to a worktree or GitHub issue.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7SDGY+KpFHpiiOdbwrP+A58tJPGQMIUYCaGzYRdaMm+gSPqUDta18Qm92tIiRKPEXFg8junf85ilpVOg9rGOBOox2CNJ77YswBXIxaXQdCKINLrfdpdWMi7uI/eiEVH/qHXlvwizXEii3AcVLjEYNC0Kax70ndIrlgyykPQLMxoPNm/kdycdiHr/nkdC/EbCqoaeT9k3MopsJYPykZDZt3rmhn0H8mm/FDCEiakN9Uep9fA0bs6iZ0QvzJSvhczyODJxfZsCCJ/WkWWOw8shRnyjBCDGw7xeK2/k8p8w6zlyBXf+Kl9MpuK+Fc/pYOB/749hTvJWWV3AQddaSo+B4wIDAQAB",
   "minimum_chrome_version": "116",

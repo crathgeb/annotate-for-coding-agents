@@ -181,7 +181,15 @@ describe('extension', { skip: SKIP }, () => {
     assert.ok(install >= 0 && steps.includes('/plugin install annotate-for-coding-agents@annotate-for-coding-agents'), 'the plugin, first');
     assert.ok(steps.indexOf('set up Annotate for Coding Agents') > install, 'then "set up Annotate for Coding Agents" in the repo');
     assert.match(steps, /Plain words, not a slash command/);
-    assert.equal(await panel.locator('#servers-none [data-copy]').count(), 2, 'one Copy for the commands, one for the words');
+    assert.deepEqual(
+      await panel.locator('#servers-none [data-copy]').evaluateAll((els) => els.map((el) => el.dataset.copy)),
+      [
+        '/plugin marketplace add crathgeb/annotate-for-coding-agents',
+        '/plugin install annotate-for-coding-agents@annotate-for-coding-agents',
+        'set up Annotate for Coding Agents',
+      ],
+      'a Copy for each command (pasted together, Claude Code fails), then one for the words',
+    );
     assert.match(await panel.textContent('#servers-wait'), /Watching for Claude… this panel moves on by itself/);
     assert.equal(await panel.isHidden('#retry'), true);
     // Setup ran: the server answers, and the panel moves on to Connect without a click.
